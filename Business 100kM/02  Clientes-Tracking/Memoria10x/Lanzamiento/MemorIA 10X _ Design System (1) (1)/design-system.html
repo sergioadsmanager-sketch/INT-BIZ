@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>MemorIA 10X — Design System</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-body);
+    background: var(--cloud);
+    color: var(--navy-dark);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 1280px; margin: 0 auto; padding: 64px 48px 120px; }
+
+  /* HEADER */
+  .hero {
+    background: var(--gradient-hero);
+    color: white;
+    border-radius: var(--radius-xl);
+    padding: 56px 56px 48px;
+    margin-bottom: 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 85% 20%, rgba(233,30,136,0.35), transparent 55%);
+    pointer-events: none;
+  }
+  .hero-kicker {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 64px;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .hero h1 em { font-style: normal; color: #F472B6; }
+  .hero p {
+    font-size: 20px;
+    max-width: 680px;
+    opacity: 0.92;
+    position: relative;
+  }
+  .hero-meta {
+    display: flex; gap: 32px; margin-top: 32px;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    opacity: 0.8; position: relative;
+  }
+
+  /* SECTIONS */
+  section { margin-bottom: 80px; }
+  .sec-label {
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gray); margin-bottom: 12px;
+  }
+  .sec-label::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--m10x-magenta);
+  }
+  .sec-title {
+    font-family: var(--font-display);
+    font-size: 40px; font-weight: 700; letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .sec-desc {
+    font-size: 16px; color: var(--slate); max-width: 620px; margin-bottom: 32px;
+  }
+
+  /* TYPE SCALE */
+  .type-row {
+    display: grid; grid-template-columns: 120px 1fr 200px;
+    gap: 32px; padding: 24px 0;
+    border-bottom: 1px solid #E2E8F0;
+    align-items: baseline;
+  }
+  .type-row:last-child { border: 0; }
+  .type-tag {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gray);
+  }
+  .type-spec {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 12px; color: var(--gray);
+    text-align: right;
+  }
+  .t-display {
+    font-family: var(--font-display);
+    font-size: 64px; line-height: 1; letter-spacing: -0.03em; font-weight: 800;
+  }
+  .t-h1 { font-family: var(--font-display); font-size: 48px; font-weight: 700; letter-spacing: -0.02em; }
+  .t-h2 { font-family: var(--font-display); font-size: 32px; font-weight: 700; letter-spacing: -0.015em; }
+  .t-h3 { font-family: var(--font-display); font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+  .t-lead { font-family: var(--font-body); font-size: 20px; font-weight: 400; }
+  .t-body { font-family: var(--font-body); font-size: 16px; font-weight: 400; }
+  .t-caption { font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--gray); }
+  .t-mono { font-family: 'Exo 2', sans-serif; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); }
+
+  /* COLOR SWATCHES */
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .swatch {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: white;
+    box-shadow: var(--shadow-sm);
+  }
+  .swatch-color { height: 120px; }
+  .swatch-body { padding: 16px; }
+  .swatch-name { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+  .swatch-hex {
+    font-family: 'Exo 2', sans-serif; font-size: 11px;
+    color: var(--gray); text-transform: uppercase;
+  }
+  .swatch-role {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    background: var(--cloud);
+    color: var(--slate);
+  }
+
+  .gradient-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    margin-top: 16px;
+  }
+  .gradient-card {
+    aspect-ratio: 16/9;
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    color: white;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    box-shadow: var(--shadow-md);
+  }
+  .gradient-card .g-name { font-family: var(--font-display); font-weight: 700; font-size: 18px; }
+  .gradient-card .g-vars {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 11px; opacity: 0.8; margin-top: 4px;
+  }
+
+  /* SPACING */
+  .space-viz {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+    background: white; padding: 32px; border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .sp-item { text-align: center; }
+  .sp-bar {
+    margin: 0 auto 12px;
+    background: var(--m10x-cyan);
+    border-radius: var(--radius-sm);
+    height: 24px;
+  }
+  .sp-name { font-family: 'Exo 2', sans-serif; font-size: 12px; color: var(--navy); }
+  .sp-value { font-size: 11px; color: var(--gray); }
+
+  /* RADII + SHADOWS */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .radius-card, .shadow-card {
+    background: white;
+    aspect-ratio: 4/3;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px;
+  }
+  .radius-card { border: 2px solid var(--m10x-cyan); }
+  .shadow-card { border-radius: var(--radius-lg); }
+  .rc-name, .sc-name { font-family: var(--font-display); font-weight: 600; font-size: 16px; }
+  .rc-val, .sc-val { font-family: 'Exo 2', sans-serif; font-size: 11px; color: var(--gray); }
+
+  /* MOTION */
+  .motion-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .motion-card {
+    background: white;
+    padding: 24px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+  }
+  .motion-ball {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--m10x-magenta);
+    margin-bottom: 20px;
+  }
+  .motion-card:hover .motion-ball {
+    transform: translateX(160px);
+    transition: transform 700ms var(--ease);
+  }
+  .motion-card.ease-default { --ease: cubic-bezier(0.4, 0, 0.2, 1); }
+  .motion-card.ease-enter { --ease: cubic-bezier(0, 0, 0.2, 1); }
+  .motion-card.ease-exit { --ease: cubic-bezier(0.4, 0, 1, 1); }
+  .motion-card.ease-spring { --ease: cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .motion-name { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .motion-desc { font-size: 12px; color: var(--gray); }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  /* DO/DONT */
+  .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .rule-card {
+    background: white; border-radius: var(--radius-md);
+    padding: 20px; box-shadow: var(--shadow-sm);
+    border-top: 3px solid;
+  }
+  .rule-card.do { border-color: var(--emerald); }
+  .rule-card.dont { border-color: var(--rose); }
+  .rule-head {
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 12px; font-weight: 600;
+  }
+  .rule-card.do .rule-head { color: var(--emerald); }
+  .rule-card.dont .rule-head { color: var(--rose); }
+  .rule-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .rule-card li {
+    font-size: 14px; padding-left: 20px; position: relative;
+    color: var(--slate);
+  }
+  .rule-card.do li::before {
+    content: "✓"; position: absolute; left: 0; color: var(--emerald); font-weight: 700;
+  }
+  .rule-card.dont li::before {
+    content: "✗"; position: absolute; left: 0; color: var(--rose); font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-kicker">Design System · v1.0 · Español LATAM</div>
+    <h1>MemorIA <em>10X</em>®</h1>
+    <p>Un sistema visual para el ecosistema educacional del Dr. Daniel Vieira Filho. Disciplinado, científico, con el alma creadora de un catalizador.</p>
+    <div class="hero-meta">
+      <span>⎯ 3 productos</span>
+      <span>⎯ +4.000 alumnos</span>
+      <span>⎯ ES LATAM</span>
+    </div>
+  </div>
+
+  <!-- TYPOGRAPHY -->
+  <section>
+    <div class="sec-label">01 · Tipografía</div>
+    <h2 class="sec-title">Exo 2</h2>
+    <p class="sec-desc">Una sola familia: Exo 2. Tipografía geométrica, tecnológica, con carácter — cubre todo el sistema del display al caption. Para metadatos usamos Exo 2 en 500/600 con tracking amplio.</p>
+
+    <div class="type-row">
+      <span class="type-tag">Display</span>
+      <div class="t-display">Memoriza 10X.</div>
+      <span class="type-spec">Exo 2 · 800 · 64/1.0 · -0.03em</span>
+    </div>
+    <div class="type-row">
+      <span class="type-tag">H1</span>
+      <div class="t-h1">El método que transforma memoria en maestría.</div>
+      <span class="type-spec">Exo 2 · 700 · 48/1.1 · -0.02em</span>
+    </div>
+    <div class="type-row">
+      <span class="type-tag">H2</span>
+      <div class="t-h2">Conviértete en el médico que tu familia necesita.</div>
+      <span class="type-spec">Exo 2 · 700 · 32/1.2 · -0.015em</span>
+    </div>
+    <div class="type-row">
+      <span class="type-tag">H3</span>
+      <div class="t-h3">MnemoFlashCards en la práctica</div>
+      <span class="type-spec">Exo 2 · 600 · 24/1.3</span>
+    </div>
+    <div class="type-row">
+      <span class="type-tag">Lead</span>
+      <div class="t-lead">Aprende a estudiar menos y retener más. El método que ya formó más de 4.000 estudiantes de medicina en Latinoamérica.</div>
+      <span class="type-spec">Exo 2 · 400 · 20/1.5</span>
+    </div>
+    <div class="type-row">
+      <span class="type-tag">Body</span>
+      <div class="t-body">El método MnemoFlashCards combina repetición espaciada, mnemotecnia visual y el sistema FIA (Fundamental / Importante / Accesorio) para priorizar lo que realmente importa en cada materia.</div>
+      <span class="type-spec">Exo 2 · 400 · 16/1.5</span>
+    </div>
+    <div class="type-row">
+      <span class="type-tag">Caption</span>
+      <div class="t-caption">Dr. Daniel Vieira Filho · Psiquiatra en formación · Hospital Albert Einstein</div>
+      <span class="type-spec">Exo 2 · 500 · 13/1.4</span>
+    </div>
+    <div class="type-row">
+      <span class="type-tag">Mono</span>
+      <div class="t-mono">MÉTODO FINAL · 79 CLASES · USD 297</div>
+      <span class="type-spec">Exo 2 · 500 · 12/1.4 · tracking 0.1em</span>
+    </div>
+  </section>
+
+  <!-- COLORS -->
+  <section>
+    <div class="sec-label">02 · Color</div>
+    <h2 class="sec-title">Cyan + Magenta, no azul médico</h2>
+    <p class="sec-desc">Paleta elegida para romper con el azul institucional genérico. Regla 60/30/10: 60% neutros, 30% cyan, 10% magenta + acentos.</p>
+
+    <div class="palette">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#00B4D8"></div>
+        <div class="swatch-body"><div class="swatch-name">Cyan Catalizador</div><div class="swatch-hex">#00B4D8</div><span class="swatch-role">Primario</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#0891B2"></div>
+        <div class="swatch-body"><div class="swatch-name">Cyan Profundo</div><div class="swatch-hex">#0891B2</div><span class="swatch-role">Hover / gradient</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#E91E88"></div>
+        <div class="swatch-body"><div class="swatch-name">Magenta 10X</div><div class="swatch-hex">#E91E88</div><span class="swatch-role">Acento</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#D41A80"></div>
+        <div class="swatch-body"><div class="swatch-name">Magenta Texto</div><div class="swatch-hex">#D41A80</div><span class="swatch-role">AA sobre white</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#0F172A"></div>
+        <div class="swatch-body"><div class="swatch-name">Navy Oscuro</div><div class="swatch-hex">#0F172A</div><span class="swatch-role">Texto primario</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#334155"></div>
+        <div class="swatch-body"><div class="swatch-name">Slate</div><div class="swatch-hex">#334155</div><span class="swatch-role">Texto secundario</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#64748B"></div>
+        <div class="swatch-body"><div class="swatch-name">Gray</div><div class="swatch-hex">#64748B</div><span class="swatch-role">Muted / captions</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#F1F5F9;border:1px solid #E2E8F0"></div>
+        <div class="swatch-body"><div class="swatch-name">Cloud</div><div class="swatch-hex">#F1F5F9</div><span class="swatch-role">Surface BG</span></div>
+      </div>
+    </div>
+
+    <h3 class="t-h3" style="margin-top:40px;margin-bottom:8px">Acentos secundarios</h3>
+    <p class="sec-desc">Para estados y jerarquías. Usar con parsimonia (&lt;5% del layout).</p>
+    <div class="palette">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#00E5FF"></div>
+        <div class="swatch-body"><div class="swatch-name">Neon Cyan</div><div class="swatch-hex">#00E5FF</div><span class="swatch-role">Highlights, glow</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#6B21A8"></div>
+        <div class="swatch-body"><div class="swatch-name">Deep Purple</div><div class="swatch-hex">#6B21A8</div><span class="swatch-role">Premium / Método Final</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#F59E0B"></div>
+        <div class="swatch-body"><div class="swatch-name">Amber</div><div class="swatch-hex">#F59E0B</div><span class="swatch-role">Warning / bono</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#047857"></div>
+        <div class="swatch-body"><div class="swatch-name">Emerald</div><div class="swatch-hex">#047857</div><span class="swatch-role">Success / approved</span></div>
+      </div>
+    </div>
+
+    <h3 class="t-h3" style="margin-top:40px;margin-bottom:8px">Gradientes</h3>
+    <div class="gradient-grid">
+      <div class="gradient-card" style="background:var(--gradient-hero)">
+        <div class="g-name">Hero</div>
+        <div class="g-vars">#0891B2 → #0E7490</div>
+      </div>
+      <div class="gradient-card" style="background:var(--gradient-energy)">
+        <div class="g-name">Energy</div>
+        <div class="g-vars">#D41A80 → #0891B2</div>
+      </div>
+      <div class="gradient-card" style="background:var(--gradient-premium)">
+        <div class="g-name">Premium</div>
+        <div class="g-vars">#6B21A8 → #D41A80</div>
+      </div>
+      <div class="gradient-card" style="background:var(--gradient-dark)">
+        <div class="g-name">Dark Depth</div>
+        <div class="g-vars">#0F172A → #1E293B</div>
+      </div>
+      <div class="gradient-card" style="background:var(--gradient-subtle);color:var(--navy)">
+        <div class="g-name" style="color:var(--navy-dark)">Subtle Light</div>
+        <div class="g-vars" style="color:var(--slate)">#F1F5F9 → #E2E8F0</div>
+      </div>
+      <div class="gradient-card" style="background:radial-gradient(circle at 30% 30%, #00B4D8, #0F172A)">
+        <div class="g-name">Catalyst Glow</div>
+        <div class="g-vars">radial · cyan → navy</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPACING -->
+  <section>
+    <div class="sec-label">03 · Espaciado</div>
+    <h2 class="sec-title">Escala base-4</h2>
+    <p class="sec-desc">Todo espaciado es múltiplo de 4px. Permite ritmo consistente en componentes pequeños y composiciones grandes.</p>
+    <div class="space-viz">
+      <div class="sp-item"><div class="sp-bar" style="width:4px"></div><div class="sp-name">--space-1</div><div class="sp-value">4px</div></div>
+      <div class="sp-item"><div class="sp-bar" style="width:8px"></div><div class="sp-name">--space-2</div><div class="sp-value">8px</div></div>
+      <div class="sp-item"><div class="sp-bar" style="width:16px"></div><div class="sp-name">--space-4</div><div class="sp-value">16px</div></div>
+      <div class="sp-item"><div class="sp-bar" style="width:32px"></div><div class="sp-name">--space-8</div><div class="sp-value">32px</div></div>
+      <div class="sp-item"><div class="sp-bar" style="width:64px"></div><div class="sp-name">--space-16</div><div class="sp-value">64px</div></div>
+    </div>
+
+    <h3 class="t-h3" style="margin-top:40px;margin-bottom:12px">Radios</h3>
+    <div class="grid-3">
+      <div class="radius-card" style="border-radius:8px"><div class="rc-name">Small</div><div class="rc-val">8px · inputs, chips</div></div>
+      <div class="radius-card" style="border-radius:16px"><div class="rc-name">Large</div><div class="rc-val">16px · cards</div></div>
+      <div class="radius-card" style="border-radius:24px"><div class="rc-name">XL</div><div class="rc-val">24px · hero blocks</div></div>
+    </div>
+
+    <h3 class="t-h3" style="margin-top:40px;margin-bottom:12px">Sombras</h3>
+    <div class="grid-3">
+      <div class="shadow-card" style="box-shadow:var(--shadow-sm)"><div class="sc-name">sm</div><div class="sc-val">Subtle lift</div></div>
+      <div class="shadow-card" style="box-shadow:var(--shadow-md)"><div class="sc-name">md</div><div class="sc-val">Cards, popovers</div></div>
+      <div class="shadow-card" style="box-shadow:var(--shadow-xl)"><div class="sc-name">xl</div><div class="sc-val">Modals, hero</div></div>
+    </div>
+  </section>
+
+  <!-- MOTION -->
+  <section>
+    <div class="sec-label">04 · Motion</div>
+    <h2 class="sec-title">Motion con intención</h2>
+    <p class="sec-desc">El catalizador acelera. La animación debe reforzar esa metáfora: transiciones rápidas, micro-feedback, jamás interfieren con la lectura. Siempre respeta <code>prefers-reduced-motion</code>.</p>
+    <div class="motion-grid">
+      <div class="motion-card ease-default"><div class="motion-ball"></div><div class="motion-name">Default</div><div class="motion-desc">250ms · cubic-bezier(.4,0,.2,1)</div></div>
+      <div class="motion-card ease-enter"><div class="motion-ball"></div><div class="motion-name">Enter</div><div class="motion-desc">Elementos que aparecen</div></div>
+      <div class="motion-card ease-exit"><div class="motion-ball"></div><div class="motion-name">Exit</div><div class="motion-desc">Elementos que salen</div></div>
+      <div class="motion-card ease-spring"><div class="motion-ball"></div><div class="motion-name">Spring</div><div class="motion-desc">Botones, feedback táctil</div></div>
+    </div>
+  </section>
+
+  <!-- CONTENT VOICE -->
+  <section>
+    <div class="sec-label">05 · Voz y contenido</div>
+    <h2 class="sec-title">Mentor que ya pasó por lo que el alumno vive</h2>
+    <p class="sec-desc">La voz de MemorIA 10X es el Dr. Daniel Vieira Filho hablando con Carlos — el estudiante de medicina de 23 años que estudia 12 horas y olvida todo.</p>
+    <div class="do-dont">
+      <div class="rule-card do">
+        <div class="rule-head">● Sí hacer</div>
+        <ul>
+          <li>Hablar en español LATAM neutro ("tú" no "vos" ni "vosotros").</li>
+          <li>Usar términos canónicos: <em>MnemoFlashCards</em>, <em>Método FIA</em>, <em>Escalera del Dominio</em>.</li>
+          <li>Abrir con el dolor del alumno antes de la solución.</li>
+          <li>Citar datos propios: "+4.000 alumnos en 6 años".</li>
+          <li>Mezclar evidencia científica con historia personal del Dr. Daniel.</li>
+        </ul>
+      </div>
+      <div class="rule-card dont">
+        <div class="rule-head">● No hacer</div>
+        <ul>
+          <li>Inventar términos: <s>Fenómeno ASE</s>, <s>sistema inmunológico del conocimiento</s>.</li>
+          <li>Mezclar español con portugués de Brasil en la misma pieza.</li>
+          <li>Usar hype vacío ("revolucionario", "secreto", "hackea tu cerebro").</li>
+          <li>Escribir en CAIXA ALTA TOTAL o crear urgencia falsa.</li>
+          <li>Prometer resultados sin método: "memorizar todo sin estudiar".</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section>
+    <div class="sec-label">06 · Productos</div>
+    <h2 class="sec-title">Ecosistema MemorIA 10X</h2>
+    <p class="sec-desc">Cada producto tiene una capa visual distinta dentro del mismo sistema. Método Final usa gradiente premium; Básico usa cyan puro; SSEMS usa magenta + dark para evento.</p>
+    <div class="grid-2">
+      <div style="background:white;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md)">
+        <div style="background:var(--gradient-hero);padding:32px;color:white">
+          <div class="t-mono" style="color:rgba(255,255,255,0.8);margin-bottom:12px">EVERGREEN · USD 97</div>
+          <div style="font-family:var(--font-display);font-size:28px;font-weight:700;letter-spacing:-0.02em">MemorIA 10X Básico</div>
+          <div style="opacity:0.85;margin-top:4px">El manual del Superestudiante</div>
+        </div>
+        <div style="padding:20px 32px 28px">
+          <div style="font-size:14px;color:var(--slate)">30 clases · fundamentos del método · MnemoFlashCards nivel principiante.</div>
+        </div>
+      </div>
+      <div style="background:white;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md)">
+        <div style="background:var(--gradient-premium);padding:32px;color:white">
+          <div class="t-mono" style="color:rgba(255,255,255,0.8);margin-bottom:12px">LANZAMIENTO · USD 297</div>
+          <div style="font-family:var(--font-display);font-size:28px;font-weight:700;letter-spacing:-0.02em">Método Final</div>
+          <div style="opacity:0.85;margin-top:4px">79 clases avanzadas</div>
+        </div>
+        <div style="padding:20px 32px 28px">
+          <div style="font-size:14px;color:var(--slate)">Módulos: MnemoFlashCards avanzado · Comprensión · Productividad · Súper-herramientas.</div>
+        </div>
+      </div>
+      <div style="background:var(--navy-dark);border-radius:var(--radius-lg);overflow:hidden;color:white;grid-column:1/-1">
+        <div style="padding:40px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center">
+          <div>
+            <div class="t-mono" style="color:var(--m10x-magenta-light);margin-bottom:12px">EVENTO EN VIVO · ABRIL 2026</div>
+            <div style="font-family:var(--font-display);font-size:40px;font-weight:800;letter-spacing:-0.025em;line-height:1.05">III Semana del Súper Estudiante de Medicina y Salud</div>
+            <div style="opacity:0.75;margin-top:8px;font-size:16px">Lanzamiento oficial del Método Final — formato webinar serie</div>
+          </div>
+          <div style="font-family:var(--font-display);font-size:96px;font-weight:800;color:var(--m10x-magenta);line-height:1;letter-spacing:-0.05em">III</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav style="display:flex;gap:16px;padding:32px;background:white;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);justify-content:center">
+    <a href="README.md" style="color:var(--m10x-cyan-text);text-decoration:none;font-weight:600">README</a>
+    <span style="color:var(--silver)">·</span>
+    <a href="brand.html" style="color:var(--m10x-cyan-text);text-decoration:none;font-weight:600">Brand & Logos →</a>
+    <span style="color:var(--silver)">·</span>
+    <a href="ui-kit.html" style="color:var(--m10x-cyan-text);text-decoration:none;font-weight:600">UI Kit →</a>
+  </nav>
+
+</div>
+</body>
+</html>

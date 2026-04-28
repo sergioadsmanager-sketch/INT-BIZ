@@ -1,0 +1,60 @@
+# Dependencies
+node_modules/
+.pnpm/
+yarn.lock
+package-lock.json
+pnpm-lock.yaml
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# IDE & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Cache
+.cache/
+.eslintcache
+.turbo/
+.next/cache/
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Temporal & Media (muy pesados)
+*.tmp
+*.mp4
+*.mov
+*.zip
+.turbo
+
+# Git internals
+.git/
+
+# Node package manager lock files (opcional)
+# yarn.lock
+# package-lock.json

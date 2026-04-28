@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>MemorIA 10X — UI Kit</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font-body);background:var(--cloud);color:var(--navy-dark);-webkit-font-smoothing:antialiased}
+  .page{max-width:1280px;margin:0 auto;padding:64px 48px 120px}
+
+  .hero{background:linear-gradient(135deg,#00B4D8,#0891B2 55%,#6B21A8);color:white;border-radius:var(--radius-xl);padding:56px;margin-bottom:56px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(233,30,136,0.4),transparent 55%);pointer-events:none}
+  .hero-kicker{font-family:'Exo 2', sans-serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;opacity:0.85;margin-bottom:16px;position:relative}
+  .hero h1{font-family:var(--font-display);font-size:64px;line-height:1;letter-spacing:-0.03em;font-weight:800;position:relative}
+  .hero p{font-size:20px;max-width:640px;margin-top:16px;opacity:0.92;position:relative}
+
+  section{margin-bottom:72px}
+  .sec-label{display:flex;align-items:center;gap:12px;font-family:'Exo 2', sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray);margin-bottom:12px}
+  .sec-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--m10x-magenta)}
+  .sec-title{font-family:var(--font-display);font-size:40px;font-weight:700;letter-spacing:-0.02em;margin-bottom:8px}
+  .sec-desc{font-size:16px;color:var(--slate);max-width:620px;margin-bottom:32px}
+
+  .panel{background:white;border-radius:var(--radius-lg);padding:32px;box-shadow:var(--shadow-sm)}
+  .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+  .row:last-child{margin-bottom:0}
+  .row-label{font-family:'Exo 2', sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray);min-width:90px}
+
+  /* BUTTONS */
+  .btn{
+    font-family:var(--font-display);font-weight:600;font-size:15px;
+    border:0;border-radius:var(--radius-sm);
+    padding:12px 22px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:all 200ms var(--ease-default);
+    text-decoration:none;
+  }
+  .btn-primary{background:var(--m10x-cyan);color:white}
+  .btn-primary:hover{background:var(--m10x-cyan-dark);transform:translateY(-1px);box-shadow:0 6px 12px rgba(0,180,216,0.35)}
+  .btn-accent{background:var(--m10x-magenta);color:white}
+  .btn-accent:hover{background:var(--m10x-magenta-dark);transform:translateY(-1px);box-shadow:0 6px 12px rgba(233,30,136,0.35)}
+  .btn-gradient{background:var(--gradient-energy);color:white}
+  .btn-gradient:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(212,26,128,0.3)}
+  .btn-premium{background:var(--gradient-premium);color:white}
+  .btn-dark{background:var(--navy-dark);color:white}
+  .btn-dark:hover{background:var(--navy)}
+  .btn-ghost{background:transparent;color:var(--m10x-cyan-text);border:1.5px solid var(--m10x-cyan)}
+  .btn-ghost:hover{background:var(--m10x-cyan);color:white}
+  .btn-text{background:transparent;color:var(--m10x-magenta-text);padding:12px 8px}
+  .btn-text:hover{color:var(--m10x-magenta-dark)}
+  .btn-sm{padding:8px 16px;font-size:13px}
+  .btn-lg{padding:18px 32px;font-size:17px}
+  .btn-disabled{background:var(--silver);color:var(--gray);cursor:not-allowed}
+
+  /* BADGES */
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:4px 10px;border-radius:var(--radius-full);
+    font-size:12px;font-weight:600;
+    font-family:var(--font-display);
+  }
+  .badge-cyan{background:#E0F7FA;color:var(--m10x-cyan-text)}
+  .badge-magenta{background:#FCE4EC;color:var(--m10x-magenta-text)}
+  .badge-amber{background:#FEF3C7;color:#92400E}
+  .badge-emerald{background:#D1FAE5;color:var(--emerald)}
+  .badge-purple{background:#F3E8FF;color:var(--deep-purple)}
+  .badge-dark{background:var(--navy-dark);color:white}
+  .badge-dot::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+
+  /* INPUTS */
+  .field{display:flex;flex-direction:column;gap:6px;min-width:280px}
+  .field label{font-size:13px;font-weight:500;color:var(--slate)}
+  .field input, .field textarea, .field select{
+    border:1.5px solid #E2E8F0;border-radius:var(--radius-sm);
+    padding:12px 14px;font-family:var(--font-body);font-size:15px;
+    background:white;color:var(--navy-dark);
+    transition:border-color 150ms var(--ease-default), box-shadow 150ms var(--ease-default);
+  }
+  .field input:focus, .field textarea:focus, .field select:focus{
+    outline:none;border-color:var(--m10x-cyan);
+    box-shadow:0 0 0 3px rgba(0,180,216,0.15);
+  }
+  .field.error input{border-color:var(--rose)}
+  .field-hint{font-size:12px;color:var(--gray)}
+  .field-error{font-size:12px;color:var(--rose);font-weight:500}
+  .checkbox{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer}
+  .checkbox input{width:18px;height:18px;accent-color:var(--m10x-cyan)}
+
+  /* CARDS */
+  .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:white;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md);transition:transform 250ms var(--ease-default), box-shadow 250ms var(--ease-default)}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-xl)}
+  .card-cover{aspect-ratio:16/9;padding:24px;color:white;display:flex;flex-direction:column;justify-content:flex-end}
+  .card-cover.basico{background:var(--gradient-hero)}
+  .card-cover.final{background:var(--gradient-premium)}
+  .card-cover.ssems{background:var(--navy-dark);position:relative}
+  .card-cover.ssems::after{content:"III";position:absolute;top:-20px;right:20px;font-family:var(--font-display);font-size:120px;font-weight:800;color:var(--m10x-magenta);opacity:0.35;letter-spacing:-0.05em}
+  .card-tag{font-family:'Exo 2', sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;opacity:0.85;margin-bottom:8px;position:relative;z-index:1}
+  .card-title{font-family:var(--font-display);font-size:24px;font-weight:700;letter-spacing:-0.015em;position:relative;z-index:1}
+  .card-body{padding:20px 24px 24px}
+  .card-desc{font-size:14px;color:var(--slate);line-height:1.5;margin-bottom:16px}
+  .card-foot{display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid #E2E8F0}
+  .card-price{font-family:var(--font-display);font-weight:700;font-size:20px;color:var(--navy-dark)}
+
+  /* FLASHCARD */
+  .flash-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .flash{
+    aspect-ratio:3/2;
+    border-radius:var(--radius-lg);
+    padding:32px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    box-shadow:var(--shadow-md);
+    font-family:var(--font-display);
+  }
+  .flash-front{background:white;border:2px solid var(--m10x-cyan)}
+  .flash-back{background:var(--gradient-hero);color:white}
+  .flash-head{display:flex;justify-content:space-between;align-items:center;font-family:'Exo 2', sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;opacity:0.7}
+  .flash-q{font-size:24px;font-weight:700;letter-spacing:-0.01em;line-height:1.3}
+  .flash-answer{font-size:20px;font-weight:600;line-height:1.4}
+  .flash-mnemonic{font-size:14px;font-family:var(--font-body);opacity:0.85;margin-top:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.3)}
+  .flash-foot{display:flex;gap:8px;justify-content:flex-end}
+  .fia-tag{padding:4px 10px;border-radius:var(--radius-full);font-size:11px;font-weight:600;font-family:var(--font-display);letter-spacing:0.05em}
+  .fia-f{background:var(--m10x-magenta);color:white}
+  .fia-i{background:var(--amber);color:white}
+  .fia-a{background:var(--silver);color:var(--navy)}
+
+  /* PROGRESS */
+  .progress-wrap{display:flex;flex-direction:column;gap:12px;max-width:520px}
+  .progress-row{display:flex;flex-direction:column;gap:6px}
+  .progress-meta{display:flex;justify-content:space-between;font-size:13px}
+  .progress-meta b{font-weight:600;color:var(--navy-dark)}
+  .progress-meta span{color:var(--gray)}
+  .progress-track{height:8px;background:#E2E8F0;border-radius:var(--radius-full);overflow:hidden}
+  .progress-fill{height:100%;border-radius:var(--radius-full);background:var(--gradient-energy)}
+
+  /* ALERTS */
+  .alert{display:flex;gap:14px;padding:16px 20px;border-radius:var(--radius-md);align-items:flex-start;border-left:4px solid}
+  .alert-info{background:#E0F7FA;border-color:var(--m10x-cyan);color:var(--m10x-cyan-text)}
+  .alert-warn{background:#FEF3C7;border-color:var(--amber);color:#92400E}
+  .alert-success{background:#D1FAE5;border-color:var(--emerald);color:var(--emerald)}
+  .alert-danger{background:#FEE2E2;border-color:var(--rose);color:var(--rose)}
+  .alert-icon{font-size:20px;line-height:1}
+  .alert-body{flex:1}
+  .alert-title{font-weight:700;font-size:14px;margin-bottom:2px}
+  .alert-text{font-size:13px;color:var(--slate)}
+
+  /* NAV TABS */
+  .tabs{display:flex;gap:0;border-bottom:2px solid #E2E8F0}
+  .tab{padding:14px 20px;font-family:var(--font-display);font-weight:600;font-size:15px;color:var(--gray);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:color 150ms var(--ease-default)}
+  .tab:hover{color:var(--navy-dark)}
+  .tab.active{color:var(--m10x-cyan-text);border-color:var(--m10x-cyan)}
+
+  /* AVATAR */
+  .avatar-row{display:flex;gap:16px;align-items:center}
+  .avatar{border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-family:var(--font-display);font-weight:700;background:var(--gradient-energy)}
+  .avatar-sm{width:32px;height:32px;font-size:13px}
+  .avatar-md{width:48px;height:48px;font-size:17px}
+  .avatar-lg{width:72px;height:72px;font-size:26px}
+
+  /* TESTIMONIAL */
+  .testimonial{background:white;border-radius:var(--radius-lg);padding:32px;box-shadow:var(--shadow-md);position:relative}
+  .testimonial::before{content:"\201C";position:absolute;top:8px;left:24px;font-family:var(--font-display);font-size:96px;line-height:1;color:var(--m10x-magenta);opacity:0.25}
+  .testimonial-text{font-size:18px;line-height:1.5;color:var(--navy-dark);margin-bottom:20px;position:relative;padding-top:12px}
+  .testimonial-foot{display:flex;align-items:center;gap:12px}
+  .testimonial-name{font-weight:700;font-size:14px}
+  .testimonial-role{font-size:13px;color:var(--gray)}
+
+  nav.navfoot{display:flex;gap:16px;padding:32px;background:white;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);justify-content:center;margin-top:64px}
+  nav.navfoot a{color:var(--m10x-cyan-text);text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-kicker">UI Kit · Componentes · Patrones</div>
+    <h1>Componentes listos para construir.</h1>
+    <p>Botones, cards, inputs, flashcards, badges y los patrones específicos del ecosistema MemorIA 10X.</p>
+  </div>
+
+  <!-- BUTTONS -->
+  <section>
+    <div class="sec-label">01 · Botones</div>
+    <h2 class="sec-title">Botones</h2>
+    <p class="sec-desc">Primary = cyan (acción principal). Accent magenta = CTA de conversión. Gradient = lanzamientos. Premium = Método Final.</p>
+
+    <div class="panel">
+      <div class="row">
+        <span class="row-label">Variantes</span>
+        <button class="btn btn-primary">Empezar ahora</button>
+        <button class="btn btn-accent">Quiero MemorIA 10X</button>
+        <button class="btn btn-gradient">Únete al lanzamiento</button>
+        <button class="btn btn-premium">Acceder al Método Final</button>
+        <button class="btn btn-dark">Continuar</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Secundarios</span>
+        <button class="btn btn-ghost">Ver el programa</button>
+        <button class="btn btn-text">Saber más →</button>
+        <button class="btn btn-disabled" disabled>Inscripción cerrada</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Tamaños</span>
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary">Default</button>
+        <button class="btn btn-primary btn-lg">Large CTA</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BADGES -->
+  <section>
+    <div class="sec-label">02 · Badges</div>
+    <h2 class="sec-title">Badges & tags</h2>
+    <div class="panel">
+      <div class="row">
+        <span class="row-label">Estado</span>
+        <span class="badge badge-cyan badge-dot">En vivo</span>
+        <span class="badge badge-magenta badge-dot">Nuevo</span>
+        <span class="badge badge-amber">Bono limitado</span>
+        <span class="badge badge-emerald">Aprobado</span>
+        <span class="badge badge-purple">Premium</span>
+        <span class="badge badge-dark">III SSEMS</span>
+      </div>
+      <div class="row">
+        <span class="row-label">FIA</span>
+        <span class="fia-tag fia-f">F · Fundamental</span>
+        <span class="fia-tag fia-i">I · Importante</span>
+        <span class="fia-tag fia-a">A · Accesorio</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- INPUTS -->
+  <section>
+    <div class="sec-label">03 · Formularios</div>
+    <h2 class="sec-title">Inputs</h2>
+    <div class="panel">
+      <div class="row" style="align-items:flex-start">
+        <div class="field">
+          <label>Nombre completo</label>
+          <input type="text" placeholder="Dr. Carlos Mendoza" value="Carlos Mendoza">
+          <span class="field-hint">Como quieres aparecer en tu certificado</span>
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" placeholder="carlos@example.com">
+        </div>
+        <div class="field error">
+          <label>WhatsApp</label>
+          <input type="tel" value="+51 999">
+          <span class="field-error">Incluye código de país y al menos 9 dígitos</span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field" style="max-width:280px">
+          <label>País</label>
+          <select>
+            <option>Perú</option><option>México</option><option>Argentina</option><option>Colombia</option><option>Chile</option><option>Ecuador</option>
+          </select>
+        </div>
+        <label class="checkbox">
+          <input type="checkbox" checked>
+          <span>Acepto recibir contenido del Dr. Daniel</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDS -->
+  <section>
+    <div class="sec-label">04 · Cards de producto</div>
+    <h2 class="sec-title">Ecosistema</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-cover basico">
+          <div class="card-tag">Evergreen · Básico</div>
+          <div class="card-title">MemorIA 10X</div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">El manual del Superestudiante. 30 clases con los fundamentos del método.</div>
+          <div class="card-foot">
+            <div class="card-price">USD 97</div>
+            <button class="btn btn-ghost btn-sm">Empezar →</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-cover final">
+          <div class="card-tag">Lanzamiento · Avanzado</div>
+          <div class="card-title">Método Final</div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">79 clases. 4 módulos: MnemoFlashCards avanzado, Comprensión, Productividad, Súper-herramientas.</div>
+          <div class="card-foot">
+            <div class="card-price">USD 297</div>
+            <button class="btn btn-premium btn-sm">Quiero acceso</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-cover ssems">
+          <div class="card-tag">Evento · Abril 2026</div>
+          <div class="card-title">III Semana SSEMS</div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Semana del Súper Estudiante de Medicina y Salud. Lanzamiento oficial del Método Final.</div>
+          <div class="card-foot">
+            <div class="card-price" style="color:var(--m10x-magenta-text)">Gratis</div>
+            <button class="btn btn-accent btn-sm">Reserva tu lugar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLASHCARDS -->
+  <section>
+    <div class="sec-label">05 · MnemoFlashCards</div>
+    <h2 class="sec-title">Patrón de estudio</h2>
+    <p class="sec-desc">El componente más característico del producto. Siempre viene con tag FIA y espacio para la mnemotecnia visual.</p>
+    <div class="flash-wrap">
+      <div class="flash flash-front">
+        <div class="flash-head">
+          <span>CARDIOLOGÍA · IC</span>
+          <span class="fia-tag fia-f">F</span>
+        </div>
+        <div class="flash-q">¿Cuáles son los criterios mayores de Framingham para insuficiencia cardiaca?</div>
+        <div class="flash-foot">
+          <button class="btn btn-ghost btn-sm">Revelar</button>
+        </div>
+      </div>
+      <div class="flash flash-back">
+        <div class="flash-head">
+          <span style="color:rgba(255,255,255,0.8)">RESPUESTA · MNEMONIA</span>
+          <span class="fia-tag fia-f">F</span>
+        </div>
+        <div>
+          <div class="flash-answer">Disnea paroxística nocturna · Ingurgitación yugular · Estertores · Cardiomegalia · EAP · Galope S3 · PVC ↑ · Reflujo hepato-yugular</div>
+          <div class="flash-mnemonic">🐙 <strong>"DIECAR-G3-P-RH"</strong> — imagina al pulpo DIEgo que CARga un Galope S3, respira Pesado y se agarra del Hígado. Los 8 brazos = 8 criterios.</div>
+        </div>
+        <div class="flash-foot">
+          <button class="btn btn-primary btn-sm" style="background:white;color:var(--m10x-cyan-text)">Lo dominé</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section>
+    <div class="sec-label">06 · Progreso</div>
+    <h2 class="sec-title">Escalera del Dominio</h2>
+    <div class="panel progress-wrap" style="gap:20px">
+      <div class="progress-row">
+        <div class="progress-meta"><b>Módulo 1 · MnemoFlashCards en la práctica</b><span>82%</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:82%"></div></div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-meta"><b>Módulo 2 · Módulo de Comprensión</b><span>54%</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:54%;background:var(--gradient-hero)"></div></div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-meta"><b>Módulo 3 · Productividad</b><span>18%</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:18%;background:var(--gradient-hero)"></div></div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-meta"><b>Módulo 4 · Súper-herramientas</b><span>0%</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:2%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABS + ALERTS + AVATARS -->
+  <section>
+    <div class="sec-label">07 · Navegación & feedback</div>
+    <h2 class="sec-title">Patrones de UI</h2>
+    <div class="panel" style="display:flex;flex-direction:column;gap:32px">
+      <div class="tabs">
+        <div class="tab active">Mis clases</div>
+        <div class="tab">Flashcards</div>
+        <div class="tab">Calendario SRS</div>
+        <div class="tab">Comunidad</div>
+        <div class="tab">Certificados</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="alert alert-info">
+          <div class="alert-icon">●</div>
+          <div class="alert-body"><div class="alert-title">Tu próxima revisión</div><div class="alert-text">Tienes 42 flashcards listos para hoy. El algoritmo SRS los programó.</div></div>
+        </div>
+        <div class="alert alert-warn">
+          <div class="alert-icon">●</div>
+          <div class="alert-body"><div class="alert-title">Bono expira en 48h</div><div class="alert-text">Masterclass "Mega-pulpos de anatomía" sólo para quienes se inscriban ahora.</div></div>
+        </div>
+        <div class="alert alert-success">
+          <div class="alert-icon">●</div>
+          <div class="alert-body"><div class="alert-title">Módulo 1 completado</div><div class="alert-text">Dominaste los fundamentos. Pasas al módulo de Comprensión.</div></div>
+        </div>
+        <div class="alert alert-danger">
+          <div class="alert-icon">●</div>
+          <div class="alert-body"><div class="alert-title">Pago pendiente</div><div class="alert-text">Tu acceso expira en 3 días. Renueva para mantener tu progreso.</div></div>
+        </div>
+      </div>
+
+      <div class="avatar-row">
+        <span class="row-label">Avatars</span>
+        <div class="avatar avatar-sm">CM</div>
+        <div class="avatar avatar-md" style="background:var(--gradient-hero)">AR</div>
+        <div class="avatar avatar-lg" style="background:var(--gradient-premium)">DV</div>
+        <div style="display:flex">
+          <div class="avatar avatar-md" style="border:2px solid white">CM</div>
+          <div class="avatar avatar-md" style="background:var(--gradient-hero);margin-left:-12px;border:2px solid white">AR</div>
+          <div class="avatar avatar-md" style="background:var(--navy);margin-left:-12px;border:2px solid white">LP</div>
+          <div class="avatar avatar-md" style="background:var(--m10x-magenta);margin-left:-12px;border:2px solid white">+40</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section>
+    <div class="sec-label">08 · Testimonio</div>
+    <h2 class="sec-title">Patrón prueba social</h2>
+    <div class="testimonial">
+      <div class="testimonial-text">Antes pasaba 14 horas estudiando y al día siguiente no recordaba nada. Con los MnemoFlashCards del Dr. Daniel redují a 6 horas y aprobé Cardio con la nota más alta de mi promoción.</div>
+      <div class="testimonial-foot">
+        <div class="avatar avatar-md">AR</div>
+        <div>
+          <div class="testimonial-name">Andrea Rojas</div>
+          <div class="testimonial-role">Estudiante de medicina · 4º año · UNMSM, Lima</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="navfoot">
+    <a href="README.md">README</a>
+    <span style="color:var(--silver)">·</span>
+    <a href="design-system.html">← Design System</a>
+    <span style="color:var(--silver)">·</span>
+    <a href="brand.html">← Brand</a>
+  </nav>
+</div>
+</body>
+</html>

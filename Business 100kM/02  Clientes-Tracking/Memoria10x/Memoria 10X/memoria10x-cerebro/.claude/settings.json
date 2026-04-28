@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '=== Últimos 20 commits ===' && git log --oneline -20 && echo '' && echo '=== Estado atual (uncommitted) ===' && git status --short | head -30 && echo '' && echo '=== Specs ativos ===' && ls -1 .claude/specs/ 2>/dev/null | grep -v Icon"
+          }
+        ]
+      }
+    ]
+  }
+}

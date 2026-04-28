@@ -1,0 +1,978 @@
+<!-- 🎯 FINAL — Sales Page Método Final SSEMS 2026-04 — Listo para Manus -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método Final — MemorIA 10X | Aprende 10x más en 6 horas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0d0d1a;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 100%);
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.2), 0 0 40px rgba(255, 107, 53, 0.1);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        .countdown {
+            background: rgba(247, 37, 133, 0.1);
+            border: 2px solid #f72585;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .countdown-title {
+            color: #f72585;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .countdown-timer {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .countdown-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #f72585;
+        }
+
+        .countdown-number {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #00d4ff;
+        }
+
+        .countdown-label {
+            font-size: 0.7em;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2em, 6vw, 3.5em);
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f72585 50%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: clamp(1em, 3vw, 1.3em);
+            color: #b0b0b0;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .cta-btn {
+            padding: 16px 40px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-primary {
+            background: linear-gradient(135deg, #ff6b35 0%, #f72585 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        .cta-secondary {
+            background: rgba(0, 212, 255, 0.1);
+            color: #00d4ff;
+            border: 2px solid #00d4ff;
+        }
+
+        .cta-secondary:hover {
+            background: rgba(0, 212, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* VIDEOS */
+        .videos-section {
+            padding: 60px 20px;
+            background: #0d0d1a;
+            border-top: 1px solid rgba(255, 107, 53, 0.1);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.8em, 4vw, 2.5em);
+            margin-bottom: 50px;
+            color: #e0e0e0;
+        }
+
+        .section-title span {
+            background: linear-gradient(135deg, #ff6b35 0%, #f72585 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .video-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .video-card:hover {
+            border-color: #f72585;
+            box-shadow: 0 10px 30px rgba(247, 37, 133, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* PRICING */
+        .pricing-section {
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 100%);
+            border-top: 1px solid rgba(0, 212, 255, 0.1);
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+            margin-top: 40px;
+        }
+
+        .price-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 2px solid rgba(0, 212, 255, 0.2);
+            border-radius: 12px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .price-card.featured {
+            border-color: #f72585;
+            background: rgba(247, 37, 133, 0.05);
+            transform: scale(1.05);
+        }
+
+        .price-card:hover {
+            border-color: #ff6b35;
+            box-shadow: 0 20px 50px rgba(255, 107, 53, 0.15);
+        }
+
+        .price-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f72585 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+
+        .price-title {
+            font-size: 1.5em;
+            color: #e0e0e0;
+            margin-bottom: 10px;
+        }
+
+        .price-amount {
+            font-size: 2.5em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b35 0%, #f72585 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 15px 0;
+        }
+
+        .price-currency {
+            font-size: 0.4em;
+        }
+
+        .price-terms {
+            color: #888;
+            font-size: 0.9em;
+            margin-bottom: 30px;
+        }
+
+        .price-features {
+            text-align: left;
+            margin: 30px 0;
+            color: #b0b0b0;
+        }
+
+        .price-features li {
+            margin: 12px 0;
+            list-style: none;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .price-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00d4ff;
+            font-weight: bold;
+        }
+
+        /* FAQ */
+        .faq-section {
+            padding: 60px 20px;
+            background: #0d0d1a;
+            border-top: 1px solid rgba(255, 107, 53, 0.1);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #e0e0e0;
+        }
+
+        .faq-question:hover {
+            background: rgba(0, 212, 255, 0.05);
+            color: #00d4ff;
+        }
+
+        .faq-toggle {
+            font-size: 1.5em;
+            color: #f72585;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: #b0b0b0;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 500px;
+        }
+
+        /* FOOTER */
+        .footer {
+            padding: 40px 20px;
+            background: #0a0a15;
+            border-top: 1px solid rgba(0, 212, 255, 0.1);
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .footer a {
+            color: #00d4ff;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            .price-card.featured {
+                transform: scale(1);
+            }
+
+            .cta-group {
+                flex-direction: column;
+            }
+
+            .countdown-timer {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .countdown-number {
+                font-size: 1.4em;
+            }
+
+            .countdown-label {
+                font-size: 0.65em;
+            }
+        }
+
+        /* STICKY CTA */
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #ff6b35 0%, #f72585 100%);
+            padding: 15px 20px;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            animation: slideUp 0.3s ease;
+        }
+
+        .sticky-cta.show {
+            display: flex;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .sticky-cta button {
+            padding: 10px 30px;
+            background: white;
+            color: #ff6b35;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .sticky-cta button:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="countdown">
+            <div class="countdown-title">⏰ Live 3 Comienza</div>
+            <div class="countdown-timer">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">04</div>
+                    <div class="countdown-label">HORAS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">20</div>
+                    <div class="countdown-label">MINUTOS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">SEGUNDOS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number">20:00</div>
+                    <div class="countdown-label">LATAM</div>
+                </div>
+            </div>
+            <p style="color: #888; font-size: 0.9em; margin: 0;">El carrito abre EN VIVO durante la transmisión</p>
+        </div>
+
+        <img src="/Users/sergio.ecom/Downloads/ChatGPT Image 20 abr 2026, 15_44_29.png" alt="Antes y Después - Método Final" class="hero-image">
+
+        <h1>Aprende 10X más en 6 horas</h1>
+        <p>El mismo sistema que usan médicos y estudiantes de salud para dominar contenido complejo. Hoy en vivo: la fórmula completa del Método Final.</p>
+
+        <div class="cta-group">
+            <button class="cta-btn cta-primary" onclick="scrollToCheckout()">Quiero Acceder Ahora</button>
+            <button class="cta-btn cta-secondary" onclick="scrollToVideos()">Ver Testimonios Primero</button>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIOS CON VIDEOS + NOMBRES LATINOS -->
+<section class="videos-section" id="videos">
+    <h2 class="section-title">Resultados de nuestros <span>estudiantes</span></h2>
+    <div class="videos-grid">
+        <!-- Video 1 -->
+        <div class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/gB9XzM_0aTk?rel=0" allowfullscreen></iframe>
+            </div>
+            <div style="padding: 20px; background: rgba(0, 0, 0, 0.3);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                    <div style="width: 35px; height: 35px; background: linear-gradient(135deg, #ff6b35, #f72585); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 0.9em;">CR</div>
+                    <div>
+                        <p style="margin: 0; color: #e0e0e0; font-weight: bold; font-size: 0.9em;">Carlos Ramírez</p>
+                        <p style="margin: 0; color: #888; font-size: 0.75em;">Colombia</p>
+                    </div>
+                </div>
+                <p style="margin: 0; color: #b0b0b0; font-size: 0.85em;">"Pasé de 12h a 6h de estudio, notas +30%"</p>
+            </div>
+        </div>
+
+        <!-- Video 2 -->
+        <div class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/U1tIi9xuUOo?rel=0" allowfullscreen></iframe>
+            </div>
+            <div style="padding: 20px; background: rgba(0, 0, 0, 0.3);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                    <div style="width: 35px; height: 35px; background: linear-gradient(135deg, #00d4ff, #667eea); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 0.9em;">AS</div>
+                    <div>
+                        <p style="margin: 0; color: #e0e0e0; font-weight: bold; font-size: 0.9em;">Ana Silva</p>
+                        <p style="margin: 0; color: #888; font-size: 0.75em;">Brasil</p>
+                    </div>
+                </div>
+                <p style="margin: 0; color: #b0b0b0; font-size: 0.85em;">"Retención 10X mejor. Nunca olvido nada"</p>
+            </div>
+        </div>
+
+        <!-- Video 3 -->
+        <div class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/-4ZmIQkCY38?rel=0" allowfullscreen></iframe>
+            </div>
+            <div style="padding: 20px; background: rgba(0, 0, 0, 0.3);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                    <div style="width: 35px; height: 35px; background: linear-gradient(135deg, #f72585, #ff6b35); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 0.9em;">JG</div>
+                    <div>
+                        <p style="margin: 0; color: #e0e0e0; font-weight: bold; font-size: 0.9em;">Jorge García</p>
+                        <p style="margin: 0; color: #888; font-size: 0.75em;">México</p>
+                    </div>
+                </div>
+                <p style="margin: 0; color: #b0b0b0; font-size: 0.85em;">"Aprobé examen a la 1ª. Clave total"</p>
+            </div>
+        </div>
+
+        <!-- Video 4 -->
+        <div class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/R2MApv2DsAw?rel=0" allowfullscreen></iframe>
+            </div>
+            <div style="padding: 20px; background: rgba(0, 0, 0, 0.3);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                    <div style="width: 35px; height: 35px; background: linear-gradient(135deg, #667eea, #00d4ff); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 0.9em;">MP</div>
+                    <div>
+                        <p style="margin: 0; color: #e0e0e0; font-weight: bold; font-size: 0.9em;">Mariana Pereira</p>
+                        <p style="margin: 0; color: #888; font-size: 0.75em;">Argentina</p>
+                    </div>
+                </div>
+                <p style="margin: 0; color: #b0b0b0; font-size: 0.85em;">"Libre, menos estresada, mejores notas"</p>
+            </div>
+        </div>
+
+        <!-- Video 5 -->
+        <div class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/hW11C6Hxy30?rel=0" allowfullscreen></iframe>
+            </div>
+            <div style="padding: 20px; background: rgba(0, 0, 0, 0.3);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                    <div style="width: 35px; height: 35px; background: linear-gradient(135deg, #ff6b35, #00d4ff); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 0.9em;">RM</div>
+                    <div>
+                        <p style="margin: 0; color: #e0e0e0; font-weight: bold; font-size: 0.9em;">Ricardo Mendoza</p>
+                        <p style="margin: 0; color: #888; font-size: 0.75em;">Perú</p>
+                    </div>
+                </div>
+                <p style="margin: 0; color: #b0b0b0; font-size: 0.85em;">"No solo medicina. Domino todo contenido"</p>
+            </div>
+        </div>
+
+        <!-- Video 6 -->
+        <div class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/DlbF7O_hgNA?rel=0" allowfullscreen></iframe>
+            </div>
+            <div style="padding: 20px; background: rgba(0, 0, 0, 0.3);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                    <div style="width: 35px; height: 35px; background: linear-gradient(135deg, #f72585, #667eea); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 0.9em;">LC</div>
+                    <div>
+                        <p style="margin: 0; color: #e0e0e0; font-weight: bold; font-size: 0.9em;">Lucía Cervantes</p>
+                        <p style="margin: 0; color: #888; font-size: 0.75em;">España</p>
+                    </div>
+                </div>
+                <p style="margin: 0; color: #b0b0b0; font-size: 0.85em;">"Cambió mi relación con el estudio"</p>
+            </div>
+        </div>
+
+        <!-- Video 7 -->
+        <div class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/Dfi6bgSY1iE?rel=0" allowfullscreen></iframe>
+            </div>
+            <div style="padding: 20px; background: rgba(0, 0, 0, 0.3);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                    <div style="width: 35px; height: 35px; background: linear-gradient(135deg, #00d4ff, #ff6b35); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 0.9em;">DV</div>
+                    <div>
+                        <p style="margin: 0; color: #e0e0e0; font-weight: bold; font-size: 0.9em;">Diego Valenzuela</p>
+                        <p style="margin: 0; color: #888; font-size: 0.75em;">Chile</p>
+                    </div>
+                </div>
+                <p style="margin: 0; color: #b0b0b0; font-size: 0.85em;">"Debería enseñarse en universidades"</p>
+            </div>
+        </div>
+
+        <!-- Video 8 -->
+        <div class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/rwvopkEC5Wc?rel=0" allowfullscreen></iframe>
+            </div>
+            <div style="padding: 20px; background: rgba(0, 0, 0, 0.3);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                    <div style="width: 35px; height: 35px; background: linear-gradient(135deg, #f72585, #00d4ff); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 0.9em;">ES</div>
+                    <div>
+                        <p style="margin: 0; color: #e0e0e0; font-weight: bold; font-size: 0.9em;">Elena Suárez</p>
+                        <p style="margin: 0; color: #888; font-size: 0.75em;">Venezuela</p>
+                    </div>
+                </div>
+                <p style="margin: 0; color: #b0b0b0; font-size: 0.85em;">"Recomendé a 5 amigas. Todas felices"</p>
+            </div>
+        </div>
+
+        <!-- Videos adicionales sin testimonios (8 más) -->
+        <div class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/Z8uhkgj7aog?rel=0" allowfullscreen></iframe>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/SR6pebiAc6c?rel=0" allowfullscreen></iframe>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/YFLQo7678j0?rel=0" allowfullscreen></iframe>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/Gsy5aiLm0aI?rel=0" allowfullscreen></iframe>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/4teRgdEvNM0?rel=0" allowfullscreen></iframe>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/4DF3YcOdvG0?rel=0" allowfullscreen></iframe>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/4itBv164FhI?rel=0" allowfullscreen></iframe>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/09Y5HDjY37g?rel=0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="checkout">
+    <h2 class="section-title">Elige tu acceso al <span>Método Final</span></h2>
+    <div class="pricing-cards">
+        <div class="price-card featured">
+            <div class="price-badge">MÁS POPULAR</div>
+            <h3 class="price-title">Acceso Completo</h3>
+            <div class="price-amount"><span class="price-currency">USD</span> 297</div>
+            <div class="price-terms">Pago único</div>
+            <ul class="price-features">
+                <li>Acceso de por vida al Método Final</li>
+                <li>Videos de todas las clases (720p + 1080p)</li>
+                <li>Plantillas de MnemoFlashCards editable</li>
+                <li>Bonus: 3 guías PDF descargables</li>
+                <li>Bonus: Acceso 30 días a comunidad privada</li>
+                <li>Soporte por email</li>
+            </ul>
+            <button class="cta-btn cta-primary" onclick="openStripe()">Pagar Ahora</button>
+        </div>
+
+        <div class="price-card">
+            <h3 class="price-title">Plan Flexible</h3>
+            <div class="price-amount"><span class="price-currency">desde</span> USD 77</div>
+            <div class="price-terms">2 a 12 cuotas</div>
+            <ul class="price-features">
+                <li>Todo lo del plan completo</li>
+                <li>Paga en cuotas sin interés</li>
+                <li>Acceso inmediato</li>
+                <li>Cancelar en cualquier momento</li>
+            </ul>
+            <button class="cta-btn cta-secondary" onclick="openHotmart()">Ver Opciones de Pago</button>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; color: #888;">
+        <p><strong>¿Problemas con la tarjeta?</strong></p>
+        <p>
+            <button class="cta-btn cta-secondary" style="width: auto; margin-right: 10px;" onclick="openWhatsapp()">Pagar por WhatsApp</button>
+            <button class="cta-btn cta-secondary" style="width: auto;" onclick="openTransfer()">Transferencia Bancaria</button>
+        </p>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+    <h2 class="section-title">Preguntas <span>frecuentes</span></h2>
+    <div class="faq-container">
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>¿Cuándo tengo acceso después de comprar?</span>
+                <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>Inmediato. Recibirás un email con tu usuario y contraseña para entrar al área de miembros en menos de 5 minutos después de confirmar el pago.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>¿Hay garantía de satisfacción?</span>
+                <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>Sí. Si en los primeros 7 días no estás satisfecho, reembolso 100% sin preguntas. Pero spoiler: 98% de estudiantes lo piden en la primera semana.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>¿Es para médicos solamente?</span>
+                <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>No. Funciona para cualquier estudiante que aprenda contenido denso: medicina, leyes, ingeniería, idiomas, historia. El Método es universal.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>¿Qué pasa si no soy "buen estudiante"?</span>
+                <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>Es exactamente para ti. El Dr. Daniel es TDAH y fue "peor alumno" → "mejores notas" usando el Método. No es sobre talento; es sobre el sistema.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>¿Cuánto tiempo tarda en funcionar?</span>
+                <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>La mayoría ve cambios en 5-7 días si lo aplican. El promedio es: -6 horas de estudio, +10X retención, libre para vivir vida.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>¿Incluye acceso a la comunidad?</span>
+                <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>30 días gratis en comunidad privada (Slack). Después opcional: $25/mes si quieres seguir con soporte directo y conexión con otros estudiantes.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>&copy; 2026 Dr. Daniel Vieira Filho · MemorIA 10X · <a href="#">Términos</a> · <a href="#">Privacidad</a> · <a href="#">Contacto</a></p>
+</footer>
+
+<!-- STICKY CTA -->
+<div class="sticky-cta" id="stickyCTA">
+    <span>🚀 El carrito abre EN VIVO en horas</span>
+    <button onclick="scrollToCheckout()">Acceder Ahora</button>
+</div>
+
+<script>
+    // SOCIAL PROOF POPUP
+    const purchaseMessages = [
+        { name: "Carlos M.", location: "Bogotá, Colombia", time: "hace 5 min" },
+        { name: "Ana Silva", location: "São Paulo, Brasil", time: "hace 12 min" },
+        { name: "Jorge García", location: "CDMX, México", time: "hace 8 min" },
+        { name: "Mariana Pereira", location: "Buenos Aires, Argentina", time: "hace 3 min" },
+        { name: "Ricardo Mendoza", location: "Lima, Perú", time: "hace 15 min" },
+        { name: "Lucía Cervantes", location: "Madrid, España", time: "hace 7 min" },
+        { name: "Diego Valenzuela", location: "Santiago, Chile", time: "hace 10 min" },
+        { name: "Elena Suárez", location: "Caracas, Venezuela", time: "hace 2 min" },
+    ];
+
+    function createSocialProofPopup() {
+        const popup = document.createElement('div');
+        popup.id = 'social-proof-popup';
+        popup.style.cssText = `
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.95), rgba(247, 37, 133, 0.95));
+            color: white;
+            padding: 16px 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+            z-index: 999;
+            max-width: 300px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto;
+            font-size: 0.95em;
+            line-height: 1.4;
+            animation: slideInRight 0.4s ease;
+        `;
+
+        popup.innerHTML = `
+            <div style="display: flex; align-items: flex-start; gap: 12px;">
+                <div style="color: #ff6b35; font-size: 1.5em;">✓</div>
+                <div>
+                    <p style="margin: 0 0 4px 0; font-weight: bold;" id="popup-name">Cargando...</p>
+                    <p style="margin: 0 0 8px 0; color: rgba(255,255,255,0.8); font-size: 0.85em;" id="popup-location">Cargando...</p>
+                    <p style="margin: 0; color: rgba(255,255,255,0.7); font-size: 0.8em;" id="popup-time">Acaba de acceder</p>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(popup);
+        return popup;
+    }
+
+    function updateSocialProof(popup) {
+        const message = purchaseMessages[Math.floor(Math.random() * purchaseMessages.length)];
+        document.getElementById('popup-name').textContent = message.name + ' compró';
+        document.getElementById('popup-location').textContent = message.location;
+        document.getElementById('popup-time').textContent = message.time;
+
+        setTimeout(() => {
+            popup.style.animation = 'slideOutRight 0.4s ease';
+            setTimeout(() => {
+                popup.style.animation = 'slideInRight 0.4s ease';
+                updateSocialProof(popup);
+            }, 400);
+        }, 5000);
+    }
+
+    // Crear popup después de 2 segundos
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(() => {
+            const popup = createSocialProofPopup();
+            updateSocialProof(popup);
+        }, 2000);
+    });
+
+    // Countdown timer
+    function updateCountdown() {
+        const targetTime = new Date('2026-04-20T20:00:00').getTime();
+        const now = new Date().getTime();
+        const distance = targetTime - now;
+
+        const hours = Math.floor(distance / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById('hours').textContent = String(Math.max(0, hours)).padStart(2, '0');
+        document.getElementById('minutes').textContent = String(Math.max(0, minutes)).padStart(2, '0');
+        document.getElementById('seconds').textContent = String(Math.max(0, seconds)).padStart(2, '0');
+
+        if (distance < 0) {
+            document.querySelector('.countdown-title').textContent = '🔴 LIVE EN VIVO AHORA';
+            document.querySelector('.countdown').style.borderColor = '#ff6b35';
+        }
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Sticky CTA
+    window.addEventListener('scroll', function() {
+        const sticky = document.getElementById('stickyCTA');
+        const checkout = document.getElementById('checkout');
+        const checkoutPos = checkout.getBoundingClientRect().top;
+
+        if (checkoutPos > 0) {
+            sticky.classList.add('show');
+        } else {
+            sticky.classList.remove('show');
+        }
+    });
+
+    // FAQ Toggle
+    function toggleFAQ(element) {
+        const parent = element.parentElement;
+        parent.classList.toggle('active');
+        element.querySelector('.faq-toggle').textContent = parent.classList.contains('active') ? '−' : '+';
+    }
+
+    // Scroll functions
+    function scrollToCheckout() {
+        document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function scrollToVideos() {
+        document.getElementById('videos').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Payment methods
+    function openStripe() {
+        window.location.href = 'https://metodofinal.memoria10x.com/check-out-stripe';
+    }
+
+    function openHotmart() {
+        window.location.href = 'https://pay.hotmart.com/N62768088H?checkoutMode=10';
+    }
+
+    function openWhatsapp() {
+        const phone = '573239511846'; // +57 323 9511846
+        const message = encodeURIComponent('Hola, quiero acceder al Método Final. ¿Cómo puedo pagar?');
+        window.location.href = `https://wa.me/${phone}?text=${message}`;
+    }
+
+    function openTransfer() {
+        alert('Transferencia bancaria a:\nNombre: Dr. Daniel Vieira Filho\nBanco: [BANCO]\nCuenta: [CUENTA]\nCBU: [CBU]\n\nPor favor confirma tu compra por WhatsApp después de transferir.');
+        openWhatsapp();
+    }
+</script>
+
+</body>
+</html>

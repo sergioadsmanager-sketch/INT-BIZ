@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+.pnpm/
+yarn.lock
+package-lock.json
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Caches
+.cache/
+.eslintcache
+.turbo/
+
+# Temporal
+*.tmp
+*.log
+.env.local
+.env.*.local
+
+# Large media files (optional - descomenta si quieres)
+# *.mp4
+# *.mov
+# *.zip

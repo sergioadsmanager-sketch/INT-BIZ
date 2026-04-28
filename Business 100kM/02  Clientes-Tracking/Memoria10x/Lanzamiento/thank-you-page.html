@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Bienvenido! — Método Final</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.1);
+        }
+
+        .check-icon {
+            font-size: 4em;
+            margin-bottom: 25px;
+            animation: pulse 0.6s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f72585 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #00d4ff;
+            margin-bottom: 35px;
+            font-weight: 600;
+        }
+
+        .content {
+            background: rgba(255, 107, 53, 0.05);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: left;
+            line-height: 1.8;
+        }
+
+        .content p {
+            color: #b0b0b0;
+            margin-bottom: 15px;
+        }
+
+        .content p strong {
+            color: #00d4ff;
+        }
+
+        .highlight {
+            background: rgba(0, 212, 255, 0.1);
+            border-left: 3px solid #00d4ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .whatsapp-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #25d366 0%, #20ba5e 100%);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+        }
+
+        .footer {
+            font-size: 0.9em;
+            color: #888;
+            margin-top: 30px;
+        }
+
+        .timer {
+            font-size: 0.85em;
+            color: #00d4ff;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 40px 25px;
+            }
+
+            h1 {
+                font-size: 1.6em;
+            }
+
+            .subtitle {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="check-icon">✅</div>
+
+    <h1>¡Bienvenido!</h1>
+    <div class="subtitle">Tu compra fue exitosa</div>
+
+    <div class="content">
+        <p>
+            <strong>Tu acceso al Método Final se está enviando a tu correo en este momento.</strong>
+        </p>
+
+        <div class="highlight">
+            📧 Revisa tu bandeja de entrada (y spam, por si acaso)
+        </div>
+
+        <p>
+            Normalmente llega en <strong>máximo 5 minutos</strong>. Si aún no lo ves después de 15 minutos, escríbenos por WhatsApp.
+        </p>
+
+        <p>
+            En el email encontrarás:
+        </p>
+        <ul style="margin-left: 20px; color: #b0b0b0;">
+            <li>Link directo al portal</li>
+            <li>Tu usuario y contraseña</li>
+            <li>Instrucciones para acceder a Slack</li>
+            <li>Primeros pasos (qué ver primero)</li>
+        </ul>
+    </div>
+
+    <a href="https://wa.me/573239511846?text=Hola%20Dr%20Daniel%20-%20Acabo%20de%20comprar%20el%20Método%20Final%20y%20aún%20no%20recibo%20el%20acceso"
+       class="whatsapp-btn">
+        📱 Escríbenos por WhatsApp
+    </a>
+
+    <div class="timer">
+        ⏱️ +57 323 9511846
+    </div>
+
+    <div class="footer">
+        <p>Nos vemos en el Slack. Bienvenido a la comunidad Memoria 10X.</p>
+        <p style="margin-top: 15px; color: #666;">© MemorIA 10X · Dr. Daniel Vieira Filho</p>
+    </div>
+</div>
+
+</body>
+</html>

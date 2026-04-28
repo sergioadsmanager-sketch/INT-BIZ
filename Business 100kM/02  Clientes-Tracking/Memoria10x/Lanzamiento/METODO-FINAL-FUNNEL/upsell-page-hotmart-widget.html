@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentoría 1:1 — MemorIA 10X</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0d0d1a;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .upsell-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 100%);
+        }
+
+        .upsell-card {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.1);
+        }
+
+        .congratulations {
+            font-size: 2.5em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff6b35 0%, #f72585 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .subtext {
+            font-size: 1.2em;
+            color: #00d4ff;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .subtext-secondary {
+            font-size: 0.95em;
+            color: #888;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .headline {
+            font-size: 2em;
+            margin-bottom: 30px;
+            color: #e0e0e0;
+            line-height: 1.3;
+        }
+
+        .body-text {
+            font-size: 1.05em;
+            color: #b0b0b0;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .features-list {
+            text-align: left;
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(255, 107, 53, 0.05);
+            border-left: 4px solid #ff6b35;
+            border-radius: 10px;
+        }
+
+        .features-list li {
+            list-style: none;
+            margin: 15px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #b0b0b0;
+        }
+
+        .features-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00d4ff;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .pricing-box {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(247, 37, 133, 0.1) 100%);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .price-amount {
+            font-size: 3em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff6b35 0%, #f72585 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .price-period {
+            color: #888;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .price-desc {
+            color: #b0b0b0;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+        }
+
+        .discount-badge {
+            display: inline-block;
+            background: #f72585;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 15px;
+            flex-direction: column;
+            margin: 40px 0;
+        }
+
+        .cta-primary {
+            padding: 18px 40px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f72585 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        .cta-secondary {
+            padding: 16px 40px;
+            background: transparent;
+            color: #00d4ff;
+            border: 2px solid #00d4ff;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-secondary:hover {
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .urgency {
+            color: #ff6b35;
+            font-weight: bold;
+            font-size: 0.95em;
+            margin-top: 20px;
+        }
+
+        .footer-text {
+            color: #888;
+            font-size: 0.85em;
+            margin-top: 30px;
+        }
+
+        /* ===== WIDGET SECTION ===== */
+        #hotmart-widget {
+            padding: 60px 20px;
+            text-align: center;
+            background: #0d0d1a;
+        }
+
+        #hotmart-widget h2 {
+            color: #00d4ff;
+            margin-bottom: 30px;
+            font-size: 1.5em;
+        }
+
+        #hotmart-sales-funnel {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .widget-placeholder {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 107, 53, 0.1);
+            border: 2px dashed #ff6b35;
+            border-radius: 15px;
+            padding: 40px;
+            color: #b0b0b0;
+        }
+
+        @media (max-width: 640px) {
+            .upsell-card {
+                padding: 40px 25px;
+            }
+
+            .congratulations {
+                font-size: 2em;
+            }
+
+            .headline {
+                font-size: 1.5em;
+            }
+
+            .price-amount {
+                font-size: 2.5em;
+            }
+
+            .cta-group {
+                gap: 12px;
+            }
+
+            #hotmart-widget {
+                padding: 40px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="upsell-container">
+    <div class="upsell-card">
+        <div class="congratulations">🎉 ¡FELICIDADES!</div>
+        <div class="subtext">Tu acceso al Método Final está LISTO</div>
+
+        <h1 class="headline">ESPERA: Antes de irte, tienes que ver esto</h1>
+        <div class="subtext-secondary">Lee y marca una opción a continuación</div>
+
+        <div class="body-text">
+            La mayoría de estudiantes que dominan el Método Final logran estudiar 6h en lugar de 12h y retener 10X más.
+            <br><br>
+            Pero 3 semanas después, se olvidan lo que aprendieron.
+            <br><br>
+            <strong>¿Por qué? Porque necesitan MENTORÍA + COMUNIDAD para garantizar que realmente IMPLEMENTAN.</strong>
+        </div>
+
+        <div class="pricing-box">
+            <div class="price-amount">$148</div>
+            <div class="price-period">4 MESES COMPLETOS</div>
+            <div class="discount-badge">87% DESCUENTO</div>
+            <div class="price-desc">Normalmente $297/mes × 4 = $1.188</div>
+        </div>
+
+        <ul class="features-list">
+            <li><strong>Mentoría por email</strong> del Dr. Daniel (respuesta en 24h)</li>
+            <li><strong>Comunidad Slack privada</strong> con 200+ estudiantes</li>
+            <li><strong>1 clase grupal en vivo</strong> cada mes (4 meses)</li>
+            <li><strong>1 llamada 1:1 personalizada</strong> (60 minutos)</li>
+            <li><strong>BONUS:</strong> "Pasar CUALQUIER examen en 14 días"</li>
+        </ul>
+
+        <div class="body-text" style="margin-top: 30px;">
+            El Dr. Daniel descubrió que estudiantes AISLADOS tienen 40% de abandono.
+            <br><br>
+            <strong>Pero estudiantes con mentoría + comunidad tienen 98% de éxito.</strong>
+            <br><br>
+            Esta oferta SOLO existe por 48 horas después de tu compra.
+        </div>
+
+        <div class="cta-group">
+            <button class="cta-primary" onclick="scrollToHotmart()">SÍ, Quiero Mentoría + Comunidad</button>
+            <button class="cta-secondary" onclick="goToMembers()">Estoy bien sin esto (ir a área de miembros)</button>
+        </div>
+
+        <div class="urgency">⏰ Esta oferta vence en 48 horas</div>
+
+        <div class="footer-text">
+            <p>¿Preguntas? Contacta a +57 323 9511846 por WhatsApp</p>
+        </div>
+    </div>
+</div>
+
+<!-- 🎁 WIDGET HOTMART — ANCLAJE AL FINAL -->
+<div id="hotmart-widget">
+    <h2>Completa tu acceso aquí</h2>
+
+    <!-- HOTMART - Sales Funnel Widget -->
+    <div id="hotmart-sales-funnel"></div>
+    <!-- HOTMART - Sales Funnel Widget -->
+
+    <div class="footer-text" style="margin-top: 40px;">
+        <p>✅ Garantía Hotmart 7 días sin preguntas</p>
+        <p>✅ Acceso inmediato a Slack + Mentoría</p>
+    </div>
+</div>
+
+<script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
+<script>
+    // Inicializar widget Hotmart
+    if (typeof checkoutElements !== 'undefined') {
+        checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel');
+    }
+
+    // Scroll suave al widget
+    function scrollToHotmart() {
+        const element = document.getElementById('hotmart-widget');
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function goToMembers() {
+        window.location.href = 'https://memoria10x.com/miembros';
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+# ============================================================
+# MemorIA 10X — .gitignore
+# Objetivo: manter no repositório apenas o "cérebro" do projeto
+# (conhecimento textual) e excluir mídia pesada, backups e
+# artefatos de desenvolvimento.
+# ============================================================
+
+# ---------- Sistema operacional ----------
+.DS_Store
+Thumbs.db
+Icon?
+desktop.ini
+.Spotlight-V100
+.Trashes
+.fseventsd
+.AppleDouble
+.LSOverride
+._*
+
+# ---------- Temporários / uploads ----------
+.tmp.driveupload/
+*.tmp
+*.swp
+*.swo
+*~
+
+# ---------- Vídeos (todos os formatos) ----------
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wmv
+*.flv
+*.webm
+*.m4v
+*.mpg
+*.mpeg
+*.3gp
+*.ts
+*.mts
+*.m2ts
+*.vob
+*.ogv
+
+# ---------- Áudio ----------
+*.mp3
+*.wav
+*.aac
+*.flac
+*.ogg
+*.wma
+*.m4a
+*.opus
+*.aiff
+
+# ---------- Imagens pesadas (mantém PNG/JPG/SVG leves) ----------
+*.psd
+*.ai
+*.indd
+*.sketch
+*.fig
+*.xd
+*.eps
+*.raw
+*.cr2
+*.nef
+*.arw
+*.dng
+*.tiff
+*.tif
+*.bmp
+
+# ---------- Vídeo/áudio projects ----------
+*.prproj
+*.aep
+*.drp
+*.fcpbundle
+*.imovielibrary
+*.veg
+
+# ---------- Arquivos comprimidos / backups ----------
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.bz2
+*.xz
+*.iso
+*.dmg
+
+# ---------- Executáveis / binários ----------
+*.exe
+*.msi
+*.app
+*.pkg
+*.deb
+*.rpm
+
+# ---------- Pastas específicas do projeto ----------
+# 04-arquivos/ é commitada (ZIPs pequenos de backup do método).
+# Exceção à regra global *.zip só para esta pasta:
+!04-arquivos/Backups/*.zip
+
+# Todos os vídeos dos cursos
+03-recursos/Cursos/M10X_Videos/
+03-recursos/Cursos/Metodo_Final_Videos/
+
+# Pasta "Organizar" (contém BeeAds com ~5GB de mídia)
+Organizar/
+
+# Portal SaaS (repositório git separado)
+02-areas/Desenvolvimento/memoria10x-portal/
+
+# ---------- Desenvolvimento / dependências ----------
+node_modules/
+.next/
+.nuxt/
+dist/
+build/
+out/
+.cache/
+.parcel-cache/
+.turbo/
+.vercel/
+.netlify/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- Segredos e ambiente ----------
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+*.pem
+*.key
+*.cert
+secrets/
+credentials.json
+
+# ---------- IDE / editores ----------
+.idea/
+.vscode/
+*.sublime-workspace
+*.sublime-project
+.history/
+
+# ---------- Claude Code (manter .claude/ mas não o cache) ----------
+.claude/cache/
+.claude/.tmp/
+
+# ---------- Outros pesados ----------
+*.sqlite
+*.sqlite3
+*.db
+*.mdb
+
+# ---------- Subpastas "Icon" do macOS (arquivo sem extensão) ----------
+**/Icon
+
+# ---------- Arquivos lock do MS Office (~$...) ----------
+~$*

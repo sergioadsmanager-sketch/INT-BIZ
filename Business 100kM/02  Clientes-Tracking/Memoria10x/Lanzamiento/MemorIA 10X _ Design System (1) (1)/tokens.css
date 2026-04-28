@@ -1,0 +1,101 @@
+/* Brand font — Exo 2 */
+@font-face { font-family: 'Exo 2'; font-style: normal; font-weight: 100; src: url('fonts/Exo2-Thin.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Exo 2'; font-style: italic; font-weight: 100; src: url('fonts/Exo2-ThinItalic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Exo 2'; font-style: normal; font-weight: 200; src: url('fonts/Exo2-ExtraLight.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Exo 2'; font-style: italic; font-weight: 200; src: url('fonts/Exo2-ExtraLightItalic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Exo 2'; font-style: normal; font-weight: 300; src: url('fonts/Exo2-Light.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Exo 2'; font-style: italic; font-weight: 300; src: url('fonts/Exo2-LightItalic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Exo 2'; font-style: normal; font-weight: 400; src: url('fonts/Exo2-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Exo 2'; font-style: italic; font-weight: 400; src: url('fonts/Exo2-Italic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Exo 2'; font-style: normal; font-weight: 500; src: url('fonts/Exo2-Medium.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Exo 2'; font-style: italic; font-weight: 500; src: url('fonts/Exo2-MediumItalic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Exo 2'; font-style: normal; font-weight: 600; src: url('fonts/Exo2-SemiBold.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Exo 2'; font-style: italic; font-weight: 600; src: url('fonts/Exo2-SemiBoldItalic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Exo 2'; font-style: normal; font-weight: 700; src: url('fonts/Exo2-Bold.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Exo 2'; font-style: italic; font-weight: 700; src: url('fonts/Exo2-BoldItalic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Exo 2'; font-style: normal; font-weight: 800; src: url('fonts/Exo2-ExtraBold.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Exo 2'; font-style: italic; font-weight: 800; src: url('fonts/Exo2-ExtraBoldItalic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Exo 2'; font-style: normal; font-weight: 900; src: url('fonts/Exo2-Black.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Exo 2'; font-style: italic; font-weight: 900; src: url('fonts/Exo2-BlackItalic.ttf') format('truetype'); font-display: swap; }
+
+:root {
+  /* Primary brand */
+  --m10x-cyan: #00B4D8;
+  --m10x-cyan-dark: #0891B2;
+  --m10x-cyan-light: #67E8F9;
+  --m10x-cyan-text: #0E7490;
+  --m10x-magenta: #E91E88;
+  --m10x-magenta-dark: #BE185D;
+  --m10x-magenta-light: #F472B6;
+  --m10x-magenta-text: #D41A80;
+
+  /* Neutrals */
+  --navy-dark: #0F172A;
+  --navy: #1E293B;
+  --slate: #334155;
+  --gray: #64748B;
+  --silver: #CBD5E1;
+  --cloud: #F1F5F9;
+  --white: #FFFFFF;
+
+  /* Semantic accents */
+  --neon-cyan: #00E5FF;
+  --deep-purple: #6B21A8;
+  --amber: #F59E0B;
+  --emerald: #047857;
+  --rose: #E11D48;
+
+  /* Gradients */
+  --gradient-hero: linear-gradient(135deg, #0891B2, #0E7490);
+  --gradient-energy: linear-gradient(135deg, #D41A80, #0891B2);
+  --gradient-dark: linear-gradient(180deg, #0F172A, #1E293B);
+  --gradient-premium: linear-gradient(135deg, #6B21A8, #D41A80);
+  --gradient-subtle: linear-gradient(135deg, #F1F5F9, #E2E8F0);
+
+  /* Type */
+  --font-display: 'Exo 2', system-ui, sans-serif;
+  --font-body: 'Exo 2', system-ui, sans-serif;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+  --shadow-lg: 0 12px 24px rgba(0,0,0,0.1), 0 4px 8px rgba(0,0,0,0.05);
+  --shadow-xl: 0 20px 40px rgba(0,0,0,0.12), 0 8px 16px rgba(0,0,0,0.06);
+
+  /* Motion */
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --duration-reveal: 700ms;
+
+  /* Spacing base-4 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

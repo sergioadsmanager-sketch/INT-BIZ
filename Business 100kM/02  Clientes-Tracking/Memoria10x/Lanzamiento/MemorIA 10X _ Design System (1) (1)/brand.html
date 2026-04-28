@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>MemorIA 10X — Brand</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font-body);background:var(--cloud);color:var(--navy-dark);-webkit-font-smoothing:antialiased}
+  .page{max-width:1280px;margin:0 auto;padding:64px 48px 120px}
+
+  .hero{background:var(--gradient-dark);color:white;border-radius:var(--radius-xl);padding:56px;margin-bottom:56px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 10%,rgba(0,180,216,0.4),transparent 55%);pointer-events:none}
+  .hero-kicker{font-family:'Exo 2', sans-serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;opacity:0.8;margin-bottom:16px;position:relative}
+  .hero h1{font-family:var(--font-display);font-size:64px;line-height:1;letter-spacing:-0.03em;font-weight:800;position:relative}
+  .hero h1 em{font-style:normal;background:linear-gradient(135deg,#00B4D8,#E91E88);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{font-size:20px;max-width:680px;margin-top:16px;opacity:0.88;position:relative}
+
+  section{margin-bottom:80px}
+  .sec-label{display:flex;align-items:center;gap:12px;font-family:'Exo 2', sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray);margin-bottom:12px}
+  .sec-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--m10x-magenta)}
+  .sec-title{font-family:var(--font-display);font-size:40px;font-weight:700;letter-spacing:-0.02em;margin-bottom:8px}
+  .sec-desc{font-size:16px;color:var(--slate);max-width:620px;margin-bottom:32px}
+
+  .logo-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .logo-card{background:white;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md)}
+  .logo-stage{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;padding:48px}
+  .logo-stage.white{background:white}
+  .logo-stage.navy{background:var(--navy-dark)}
+  .logo-stage.gradient{background:var(--gradient-energy)}
+  .logo-stage.cloud{background:var(--cloud)}
+  .logo-stage img{max-width:70%;max-height:70%;object-fit:contain}
+  .logo-body{padding:20px 24px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #E2E8F0}
+  .logo-name{font-weight:600;font-size:15px}
+  .logo-tag{font-family:'Exo 2', sans-serif;font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:0.1em}
+
+  /* lockup */
+  .lockup{display:flex;align-items:center;gap:16px}
+  .lockup-mark{width:56px;height:56px;border-radius:14px;background:var(--gradient-hero);display:flex;align-items:center;justify-content:center;color:white;font-family:var(--font-display);font-weight:700;font-size:24px;letter-spacing:-0.02em}
+  .lockup-word{font-family:var(--font-display);font-weight:700;font-size:32px;letter-spacing:-0.02em;color:var(--navy-dark)}
+  .lockup-word em{font-style:normal;color:var(--m10x-magenta-text)}
+
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+
+  .mark-card{background:white;border-radius:var(--radius-lg);padding:40px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+  .mark-card h4{font-family:var(--font-display);font-weight:600;font-size:16px}
+  .mark-card p{font-size:13px;color:var(--gray)}
+
+  .clear-space{background:white;border-radius:var(--radius-lg);padding:48px;box-shadow:var(--shadow-sm)}
+  .clear-viz{display:flex;align-items:center;justify-content:center;padding:48px;background:var(--cloud);border-radius:var(--radius-md);border:1px dashed var(--silver);position:relative}
+  .clear-viz img{height:80px;position:relative;z-index:2}
+  .clear-guide{position:absolute;border:1px dashed var(--m10x-magenta);pointer-events:none}
+
+  .do-dont{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .rule-card{background:white;border-radius:var(--radius-md);padding:20px;box-shadow:var(--shadow-sm);border-top:3px solid}
+  .rule-card.do{border-color:var(--emerald)}
+  .rule-card.dont{border-color:var(--rose)}
+  .rule-head{display:flex;align-items:center;gap:8px;font-family:'Exo 2', sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:12px;font-weight:600}
+  .rule-card.do .rule-head{color:var(--emerald)}
+  .rule-card.dont .rule-head{color:var(--rose)}
+  .rule-card ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .rule-card li{font-size:14px;padding-left:20px;position:relative;color:var(--slate)}
+  .rule-card.do li::before{content:"✓";position:absolute;left:0;color:var(--emerald);font-weight:700}
+  .rule-card.dont li::before{content:"✗";position:absolute;left:0;color:var(--rose);font-weight:700}
+
+  .mascot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .mascot-card{background:white;border-radius:var(--radius-md);padding:24px;text-align:center;box-shadow:var(--shadow-sm)}
+  .mascot-char{font-size:72px;margin-bottom:8px}
+  .mascot-name{font-weight:600;font-size:14px}
+  .mascot-desc{font-size:12px;color:var(--gray);margin-top:4px}
+
+  /* founder */
+  .founder-card{background:white;border-radius:var(--radius-xl);padding:48px;box-shadow:var(--shadow-md);display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+  .founder-photo{width:200px;height:200px;border-radius:50%;background:var(--gradient-hero);display:flex;align-items:center;justify-content:center;color:white;font-family:var(--font-display);font-weight:800;font-size:72px;letter-spacing:-0.02em}
+  .founder h3{font-family:var(--font-display);font-size:32px;font-weight:700;letter-spacing:-0.015em;margin-bottom:8px}
+  .founder-role{color:var(--m10x-magenta-text);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:16px}
+  .founder-bio{font-size:16px;color:var(--slate);line-height:1.6;margin-bottom:20px}
+  .founder-stats{display:flex;gap:32px}
+  .stat-n{font-family:var(--font-display);font-size:28px;font-weight:800;color:var(--m10x-cyan-text);letter-spacing:-0.02em}
+  .stat-l{font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:0.08em;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-kicker">Brand · Logos · Mascota · Fundador</div>
+    <h1>La marca del <em>catalizador</em>.</h1>
+    <p>MemorIA 10X® no es otra plataforma más de estudios. Es el método de un médico que fracasó, casi abandonó, y construyó el camino que 4.000+ alumnos hoy recorren.</p>
+  </div>
+
+  <!-- LOGOS -->
+  <section>
+    <div class="sec-label">01 · Logotipos</div>
+    <h2 class="sec-title">MemorIA 10X</h2>
+    <p class="sec-desc">El logotipo principal sobre los 4 fondos aprobados. La versión en gradiente es para piezas celebrativas (lanzamientos, evento); la navy es default digital; blanca para materiales impresos neutros. <strong>Fuente oficial del logotipo: Exo 2 Bold (700).</strong></p>
+
+    <div class="logo-grid">
+      <div class="logo-card">
+        <div class="logo-stage white"><img src="assets/logos/memoria-10x.png" alt="MemorIA 10X"></div>
+        <div class="logo-body"><div class="logo-name">Primario · fondo blanco</div><div class="logo-tag">default digital</div></div>
+      </div>
+      <div class="logo-card">
+        <div class="logo-stage cloud"><img src="assets/logos/memoria-10x.png" alt="MemorIA 10X"></div>
+        <div class="logo-body"><div class="logo-name">Sobre Cloud</div><div class="logo-tag">surface BG · F1F5F9</div></div>
+      </div>
+      <div class="logo-card">
+        <div class="logo-stage navy"><img src="assets/logos/memoria-10x.png" alt="MemorIA 10X" style="filter:brightness(1.2) contrast(1.1)"></div>
+        <div class="logo-body"><div class="logo-name">Sobre Navy</div><div class="logo-tag">hero sections · dark mode</div></div>
+      </div>
+      <div class="logo-card">
+        <div class="logo-stage gradient"><img src="assets/logos/memoria-10x.png" alt="MemorIA 10X" style="filter:brightness(0) invert(1)"></div>
+        <div class="logo-body"><div class="logo-name">Sobre gradiente Energy</div><div class="logo-tag">uso celebrativo</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-label">02 · Logotipo producto</div>
+    <h2 class="sec-title">Método Final</h2>
+    <p class="sec-desc">Submarca del ecosistema. Siempre aparece como producto DEL MemorIA 10X — la firma de MemorIA 10X debe estar presente en el contexto (footer, intro, etc.).</p>
+    <div class="logo-grid">
+      <div class="logo-card">
+        <div class="logo-stage white"><img src="assets/logos/metodo-final.png" alt="Método Final"></div>
+        <div class="logo-body"><div class="logo-name">Primario</div><div class="logo-tag">default</div></div>
+      </div>
+      <div class="logo-card">
+        <div class="logo-stage" style="background:var(--gradient-premium)"><img src="assets/logos/metodo-final.png" alt="Método Final" style="filter:brightness(0) invert(1)"></div>
+        <div class="logo-body"><div class="logo-name">Sobre Premium gradient</div><div class="logo-tag">launch materials</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCKUPS -->
+  <section>
+    <div class="sec-label">03 · Lockups minimalistas</div>
+    <h2 class="sec-title">Marca tipográfica</h2>
+    <p class="sec-desc">Cuando el logo completo no quepa (favicon, avatar, sellos pequeños), usa estos lockups generados en CSS puro.</p>
+    <div class="grid-3">
+      <div class="mark-card">
+        <div class="lockup-mark">M</div>
+        <h4>Monogram</h4>
+        <p>56×56 · favicon, avatars, apps</p>
+      </div>
+      <div class="mark-card">
+        <div class="lockup">
+          <div class="lockup-mark">M</div>
+          <div class="lockup-word">Memor<em>IA</em></div>
+        </div>
+        <h4>Horizontal lockup</h4>
+        <p>Navbars, headers, email signatures</p>
+      </div>
+      <div class="mark-card">
+        <div style="width:120px;height:120px;border-radius:24px;background:var(--gradient-energy);display:flex;align-items:center;justify-content:center;color:white;font-family:var(--font-display);font-weight:800;font-size:48px;letter-spacing:-0.03em">10X</div>
+        <h4>Seal 10X</h4>
+        <p>Badges, stickers, awards</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLEAR SPACE -->
+  <section>
+    <div class="sec-label">04 · Área de respiro</div>
+    <h2 class="sec-title">Clear space & tamaño mínimo</h2>
+    <p class="sec-desc">Respetar al menos <strong>1x la altura del logo</strong> como clear space. Tamaño mínimo digital: 24px de altura. Impreso: 8mm.</p>
+    <div class="clear-space">
+      <div class="clear-viz" style="padding:80px 120px">
+        <div style="position:absolute;inset:40px;border:1px dashed var(--m10x-magenta);border-radius:8px"></div>
+        <img src="assets/logos/memoria-10x.png" alt="MemorIA 10X">
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:16px;font-family:'Exo 2', sans-serif;font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:0.1em">
+        <span>— clear space = 1× altura del logo</span>
+        <span>min digital 24px · min print 8mm</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DO/DONT -->
+  <section>
+    <div class="sec-label">05 · Uso correcto</div>
+    <h2 class="sec-title">Do & Don't</h2>
+    <div class="do-dont">
+      <div class="rule-card do">
+        <div class="rule-head">● Sí hacer</div>
+        <ul>
+          <li>Usar versión original sobre fondos aprobados.</li>
+          <li>Respetar clear space mínimo.</li>
+          <li>Mantener proporciones originales.</li>
+          <li>Usar versión blanca sobre fondos oscuros o imágenes con contraste suficiente.</li>
+          <li>Co-firmar Método Final con MemorIA 10X en piezas de lanzamiento.</li>
+        </ul>
+      </div>
+      <div class="rule-card dont">
+        <div class="rule-head">● No hacer</div>
+        <ul>
+          <li>Aplicar sombras, bevels o outlines al logo.</li>
+          <li>Estirar, rotar o distorsionar proporciones.</li>
+          <li>Cambiar los colores fuera de la paleta oficial.</li>
+          <li>Usar sobre fondos sin contraste mínimo AA.</li>
+          <li>Poner el logo sobre imagen sin overlay oscuro (&gt;40%).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASCOT -->
+  <section>
+    <div class="sec-label">06 · Mascota (placeholder)</div>
+    <h2 class="sec-title">Los Mega-Pulpos 🐙</h2>
+    <p class="sec-desc">La mascota canónica del universo MemorIA 10X: pulpos que representan la capacidad de retener, ramificar y conectar conocimiento (como las sinapsis). Usar solo en contextos educativos — nunca en piezas corporativas o médicas serias. <em>Ilustraciones finales pendientes de ilustrador.</em></p>
+    <div class="mascot-grid">
+      <div class="mascot-card"><div class="mascot-char">🐙</div><div class="mascot-name">Mega-Pulpo Base</div><div class="mascot-desc">Identidad principal</div></div>
+      <div class="mascot-card"><div class="mascot-char">📚</div><div class="mascot-name">Estudioso</div><div class="mascot-desc">Modo estudio profundo</div></div>
+      <div class="mascot-card"><div class="mascot-char">🧠</div><div class="mascot-name">Mnemónico</div><div class="mascot-desc">Cuando se crea un flashcard</div></div>
+      <div class="mascot-card"><div class="mascot-char">🏆</div><div class="mascot-name">Campeón</div><div class="mascot-desc">Dominio alcanzado</div></div>
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+  <section>
+    <div class="sec-label">07 · Fundador</div>
+    <h2 class="sec-title">Dr. Daniel Vieira Filho</h2>
+    <p class="sec-desc">Toda pieza de MemorIA 10X se apoya en la historia y autoridad del fundador. En materiales de venta, incluir foto + credenciales + al menos una proof line.</p>
+    <div class="founder-card founder">
+      <div class="founder-photo">DV</div>
+      <div>
+        <h3>Dr. Daniel Vieira Filho</h3>
+        <div class="founder-role">Psiquiatra en formación · Albert Einstein · Creador del método</div>
+        <p class="founder-bio">Médico formado en Perú, revalidado en Brasil por la UFF (aprobado al Revalida en primera). Pós-graduando en psiquiatría en el Hospital Albert Einstein (São Paulo). RT de UBS en São Paulo. Traductor oficial de Anki al español. Creador del método MnemoFlashCards.</p>
+        <div class="founder-stats">
+          <div><div class="stat-n">+4.000</div><div class="stat-l">Alumnos formados</div></div>
+          <div><div class="stat-n">6 años</div><div class="stat-l">Enseñando el método</div></div>
+          <div><div class="stat-n">1ª vez</div><div class="stat-l">Aprobado al Revalida</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav style="display:flex;gap:16px;padding:32px;background:white;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);justify-content:center">
+    <a href="README.md" style="color:var(--m10x-cyan-text);text-decoration:none;font-weight:600">README</a>
+    <span style="color:var(--silver)">·</span>
+    <a href="design-system.html" style="color:var(--m10x-cyan-text);text-decoration:none;font-weight:600">← Design System</a>
+    <span style="color:var(--silver)">·</span>
+    <a href="ui-kit.html" style="color:var(--m10x-cyan-text);text-decoration:none;font-weight:600">UI Kit →</a>
+  </nav>
+</div>
+</body>
+</html>

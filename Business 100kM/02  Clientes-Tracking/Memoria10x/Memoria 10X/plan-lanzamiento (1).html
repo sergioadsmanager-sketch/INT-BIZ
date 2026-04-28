@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Plan de Lanzamiento Relámpago — SSEMS MemorIA 10X</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0f1a;--card:#111827;--card2:#1a2234;--border:#1e293b;--green:#10b981;--green2:#059669;--green-glow:rgba(16,185,129,0.15);--blue:#3b82f6;--purple:#8b5cf6;--orange:#f59e0b;--red:#ef4444;--pink:#ec4899;--text:#f1f5f9;--text2:#94a3b8;--text3:#64748b}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+.container{max-width:1400px;margin:0 auto;padding:1.5rem}
+
+/* HEADER */
+.header{text-align:center;padding:2.5rem 2rem;background:linear-gradient(135deg,rgba(16,185,129,0.1),rgba(59,130,246,0.08));border:1px solid var(--border);border-radius:20px;margin-bottom:2rem;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 50%,rgba(16,185,129,0.06),transparent 50%)}
+.header>*{position:relative}
+.header .badge{display:inline-block;background:var(--green);color:#000;padding:0.3rem 1rem;border-radius:100px;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem}
+.header h1{font-size:2.2rem;font-weight:800;margin-bottom:0.5rem;background:linear-gradient(135deg,#10b981,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header .subtitle{color:var(--text2);font-size:1rem;margin-bottom:1.5rem}
+.dates-row{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap}
+.date-chip{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:0.6rem 1.2rem;display:flex;align-items:center;gap:0.5rem;font-size:0.85rem}
+.date-chip.live{border-color:var(--green);background:var(--green-glow)}
+.date-chip .emoji{font-size:1.1rem}
+
+/* PROGRESS */
+.global-progress{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;margin-bottom:2rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.progress-label{font-weight:600;font-size:0.9rem;white-space:nowrap}
+.progress-bar-wrap{flex:1;min-width:200px;height:12px;background:var(--card2);border-radius:100px;overflow:hidden}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--blue));border-radius:100px;transition:width 0.5s;width:0%}
+.progress-pct{font-weight:700;font-size:1.1rem;color:var(--green);min-width:45px}
+
+/* SECTIONS */
+.section{margin-bottom:2rem}
+.section-title{font-size:1.3rem;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem}
+.section-title .emoji{font-size:1.4rem}
+
+/* TIMELINE */
+.timeline{display:grid;gap:0.8rem}
+.day-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.2rem 1.5rem;display:grid;grid-template-columns:100px 1fr auto;gap:1rem;align-items:center;transition:all 0.3s}
+.day-card:hover{border-color:var(--green);transform:translateX(3px)}
+.day-card.today{border-color:var(--green);background:var(--green-glow)}
+.day-card.live-day{border-color:var(--orange);background:rgba(245,158,11,0.08)}
+.day-card.cart-day{border-color:var(--pink);background:rgba(236,72,153,0.08)}
+.day-date{font-weight:700;font-size:0.85rem;color:var(--green)}
+.day-card.live-day .day-date{color:var(--orange)}
+.day-card.cart-day .day-date{color:var(--pink)}
+.day-label{font-weight:600;font-size:0.95rem;margin-bottom:0.3rem}
+.day-tasks{font-size:0.82rem;color:var(--text2);line-height:1.6}
+.day-tag{display:inline-block;padding:0.15rem 0.6rem;border-radius:100px;font-size:0.65rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em}
+.tag-prep{background:rgba(59,130,246,0.2);color:var(--blue)}
+.tag-live{background:rgba(245,158,11,0.2);color:var(--orange)}
+.tag-cart{background:rgba(236,72,153,0.2);color:var(--pink)}
+.tag-close{background:rgba(139,92,246,0.2);color:var(--purple)}
+
+/* ROLES */
+.roles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.role-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;transition:all 0.3s}
+.role-card:hover{border-color:var(--green)}
+.role-icon{font-size:2rem;margin-bottom:0.8rem}
+.role-name{font-weight:700;font-size:1rem;margin-bottom:0.3rem}
+.role-who{color:var(--green);font-size:0.8rem;font-weight:600;margin-bottom:0.8rem}
+.role-tasks{list-style:none}
+.role-tasks li{font-size:0.82rem;color:var(--text2);padding:0.2rem 0;padding-left:1rem;position:relative}
+.role-tasks li::before{content:'→';position:absolute;left:0;color:var(--text3)}
+
+/* CHECKLISTS */
+.checklists-tabs{display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--border);border-radius:100px;padding:0.5rem 1.2rem;font-size:0.78rem;font-weight:600;color:var(--text2);cursor:pointer;transition:all 0.2s}
+.tab-btn:hover,.tab-btn.active{background:var(--green);color:#000;border-color:var(--green)}
+.checklist-panel{display:none}
+.checklist-panel.active{display:block}
+.check-group{margin-bottom:1.5rem}
+.check-group-title{font-size:0.85rem;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem;padding-bottom:0.3rem;border-bottom:1px solid var(--border)}
+.check-item{display:flex;align-items:flex-start;gap:0.6rem;padding:0.5rem 0.8rem;border-radius:8px;transition:background 0.2s;cursor:pointer}
+.check-item:hover{background:var(--card2)}
+.check-item input[type="checkbox"]{width:18px;height:18px;margin-top:2px;accent-color:var(--green);cursor:pointer;flex-shrink:0}
+.check-item label{font-size:0.85rem;cursor:pointer;flex:1}
+.check-item.done label{text-decoration:line-through;color:var(--text3)}
+
+/* FUNNEL */
+.funnel{display:flex;align-items:center;gap:0;flex-wrap:wrap;justify-content:center}
+.funnel-step{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;text-align:center;min-width:130px;transition:all 0.3s}
+.funnel-step:hover{border-color:var(--green);transform:translateY(-3px)}
+.funnel-step .f-icon{font-size:1.8rem;margin-bottom:0.5rem}
+.funnel-step .f-label{font-size:0.75rem;font-weight:600;color:var(--text2)}
+.funnel-arrow{font-size:1.2rem;color:var(--text3);padding:0 0.3rem}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .day-card{grid-template-columns:1fr;gap:0.3rem}
+    .funnel{flex-direction:column}
+    .funnel-arrow{transform:rotate(90deg)}
+    .header h1{font-size:1.6rem}
+    .container{padding:1rem}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- HEADER -->
+<div class="header">
+    <div class="badge">⚡ Lanzamiento Relámpago — 7 Días</div>
+    <h1>Semana del Súper Estudiante de Medicina y Salud</h1>
+    <p class="subtitle">MemorIA 10X + Método Final — Plan Operativo de Lanzamiento</p>
+    <div class="dates-row">
+        <div class="date-chip"><span class="emoji">🚀</span> Kickoff: Sáb 11 Abr</div>
+        <div class="date-chip live"><span class="emoji">🔴</span> Live 1: Sáb 18 Abr</div>
+        <div class="date-chip live"><span class="emoji">🔴</span> Live 2: Dom 19 Abr</div>
+        <div class="date-chip live"><span class="emoji">🔴</span> Live 3: Lun 20 Abr</div>
+        <div class="date-chip"><span class="emoji">🛒</span> Carrito: 20–25 Abr</div>
+        <div class="date-chip"><span class="emoji">🔒</span> Cierre: Vie 25 Abr 23:59</div>
+    </div>
+</div>
+
+<!-- GLOBAL PROGRESS -->
+<div class="global-progress">
+    <span class="progress-label">📊 Progreso General:</span>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="globalBar"></div></div>
+    <span class="progress-pct" id="globalPct">0%</span>
+</div>
+
+<!-- EMBUDO / FUNNEL -->
+<div class="section">
+    <div class="section-title"><span class="emoji">🔄</span> Embudo del Lanzamiento</div>
+    <div class="funnel">
+        <div class="funnel-step"><div class="f-icon">📢</div><div class="f-label">Anuncios<br>(Captación)</div></div>
+        <div class="funnel-arrow">→</div>
+        <div class="funnel-step"><div class="f-icon">📝</div><div class="f-label">Landing<br>Captura</div></div>
+        <div class="funnel-arrow">→</div>
+        <div class="funnel-step"><div class="f-icon">💬</div><div class="f-label">WhatsApp<br>+ Email</div></div>
+        <div class="funnel-arrow">→</div>
+        <div class="funnel-step" style="border-color:var(--orange)"><div class="f-icon">🔴</div><div class="f-label">3 Lives<br>(18-19-20)</div></div>
+        <div class="funnel-arrow">→</div>
+        <div class="funnel-step"><div class="f-icon">💰</div><div class="f-label">Página<br>de Ventas</div></div>
+        <div class="funnel-arrow">→</div>
+        <div class="funnel-step" style="border-color:var(--pink)"><div class="f-icon">🛒</div><div class="f-label">Checkout<br>+ Upsell</div></div>
+        <div class="funnel-arrow">→</div>
+        <div class="funnel-step" style="border-color:var(--green)"><div class="f-icon">🎓</div><div class="f-label">Alumno<br>Inscrito</div></div>
+    </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="section">
+    <div class="section-title"><span class="emoji">📅</span> Timeline Día a Día</div>
+    <div class="timeline">
+        <div class="day-card today">
+            <div class="day-date">SÁB 11 ABR</div>
+            <div>
+                <div class="day-label">🚀 KICKOFF — Reunión de Alineamiento <span class="day-tag tag-prep">HOY</span></div>
+                <div class="day-tasks">Definir roles y responsables · Compartir accesos (Hotmart, email mkt, redes, dominio) · Decidir oferta y precio · Definir Big Idea de cada live · Crear grupos de WhatsApp · Briefing al equipo de tráfico</div>
+            </div>
+        </div>
+        <div class="day-card">
+            <div class="day-date">DOM 12 ABR</div>
+            <div>
+                <div class="day-label">📝 Copy + Diseño <span class="day-tag tag-prep">PREPARACIÓN</span></div>
+                <div class="day-tasks">Escribir copy landing de captura · Diseñar página de captura · Copy del video de bienvenida · Copy de anuncios de captación (mín 6 creativos) · Texto descriptivo e imagen de los grupos WhatsApp · Setup email marketing (listas, tags, formularios)</div>
+            </div>
+        </div>
+        <div class="day-card">
+            <div class="day-date">LUN 13 ABR</div>
+            <div>
+                <div class="day-label">🎬 Lanzar Captación <span class="day-tag tag-prep">CAPTACIÓN</span></div>
+                <div class="day-tasks">Página de captura LIVE · Página de gracias LIVE · Grabar video de bienvenida · Grabar creativos de ads · Activar campañas de captación de leads · Email de bienvenida automatizado · Primer mensaje de WhatsApp</div>
+            </div>
+        </div>
+        <div class="day-card">
+            <div class="day-date">MAR 14 ABR</div>
+            <div>
+                <div class="day-label">📈 Tráfico + Anticipación <span class="day-tag tag-prep">CAPTACIÓN</span></div>
+                <div class="day-tasks">Escalar campañas que funcionan · Contenido de anticipación en redes · Emails de PPL (contenido de valor) · Stories/Reels con anticipación · Edición de videos de ads · Monitorear métricas de captación</div>
+            </div>
+        </div>
+        <div class="day-card">
+            <div class="day-date">MIÉ 15 ABR</div>
+            <div>
+                <div class="day-label">💰 Embudo de Ventas <span class="day-tag tag-prep">VENTAS</span></div>
+                <div class="day-tasks">Página de ventas LISTA · Checkout configurado (Hotmart) · Pixel en TODAS las páginas · Copy del video de ventas · Página de "vagas encerradas" · Revisar todo el embudo end-to-end · Configurar remarketing</div>
+            </div>
+        </div>
+        <div class="day-card">
+            <div class="day-date">JUE 16 ABR</div>
+            <div>
+                <div class="day-label">🎥 Grabaciones + Revisión <span class="day-tag tag-prep">PRODUCCIÓN</span></div>
+                <div class="day-tasks">Grabar video de ventas · Grabar ads de remarketing · Editar y subir todos los videos · Escribir tópicos de las 3 lives · Revisión general de copy · Emails de anticipación (conteo regresivo)</div>
+            </div>
+        </div>
+        <div class="day-card">
+            <div class="day-date">VIE 17 ABR</div>
+            <div>
+                <div class="day-label">✅ Revisión Final <span class="day-tag tag-prep">QA</span></div>
+                <div class="day-tasks">Ensayo/rehearsal de lives · Testar COMPLETO: captura → gracias → emails → WhatsApp → ventas → checkout · Último push de captación · Emails de "mañana empieza" · WhatsApp "mañana empieza" · Ads de lembrete activos</div>
+            </div>
+        </div>
+        <div class="day-card live-day">
+            <div class="day-date">SÁB 18 ABR</div>
+            <div>
+                <div class="day-label">🔴 LIVE 01 — La Crisis del Estudiante de Medicina <span class="day-tag tag-live">LIVE</span></div>
+                <div class="day-tasks">Email mañana (aviso live) · WhatsApp (aviso live) · Ads "estamos en vivo" · LIVE: Problema + conexión emocional + anticipación · Guardar y editar live · Resumen de la live en stories · Responder DMs</div>
+            </div>
+        </div>
+        <div class="day-card live-day">
+            <div class="day-date">DOM 19 ABR</div>
+            <div>
+                <div class="day-label">🔴 LIVE 02 — El Método MemorIA 10X <span class="day-tag tag-live">LIVE</span></div>
+                <div class="day-tasks">Email mañana · WhatsApp aviso · Ads "estamos en vivo" · LIVE: Demostración del método + prueba social + transformación · Guardar live · Resumen · Responder DMs · Anticipar pitch de mañana</div>
+            </div>
+        </div>
+        <div class="day-card live-day">
+            <div class="day-date">LUN 20 ABR</div>
+            <div>
+                <div class="day-label">🔴 LIVE 03 — PITCH + APERTURA DEL CARRITO <span class="day-tag tag-cart">VENTAS</span></div>
+                <div class="day-tasks">⚡ ABRIR CARRITO antes de la live · Email mañana · WhatsApp · Ads en vivo · LIVE: Recapitulación + presentar oferta + bonos + garantía + CTA · Anunciar link en bio · Activar ads de apertura · Email de apertura · WhatsApp con link</div>
+            </div>
+        </div>
+        <div class="day-card cart-day">
+            <div class="day-date">MAR-JUE<br>21-24 ABR</div>
+            <div>
+                <div class="day-label">🛒 CARRITO ABIERTO — Semana de Ventas <span class="day-tag tag-cart">VENTAS</span></div>
+                <div class="day-tasks">Emails diarios (urgencia, testimonios, FAQ, objeciones, bonos) · WhatsApp diario · Ads de remarketing activos (checkout abandonado, página de ventas) · Ads de cierre con escasez · Stories con prueba social · Responder dudas por DM</div>
+            </div>
+        </div>
+        <div class="day-card">
+            <div class="day-date">VIE 25 ABR</div>
+            <div>
+                <div class="day-label">🔒 CIERRE DEL CARRITO — 23:59 <span class="day-tag tag-close">CIERRE</span></div>
+                <div class="day-tasks">Emails de último aviso (mañana, tarde, noche, última hora) · WhatsApp urgencia · Ads máxima escasez · Conteo regresivo · Cerrar carrito a las 23:59 · Activar página "vagas encerradas" · Celebrar ventas 🎉</div>
+            </div>
+        </div>
+        <div class="day-card">
+            <div class="day-date">SÁB-DOM<br>26-27 ABR</div>
+            <div>
+                <div class="day-label">🔄 Post-Lanzamiento + Reapertura <span class="day-tag tag-close">POST</span></div>
+                <div class="day-tasks">Entregar lo prometido a los alumnos · Emails de recuperación (boleto, abandono checkout) · Evaluar métricas finales · [Opcional] Reapertura con 23 vagas por 48h (mucha escasez) · Downsell si aplicable · Retrospectiva del equipo</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ROLES -->
+<div class="section">
+    <div class="section-title"><span class="emoji">👥</span> Roles y Responsables</div>
+    <div class="roles-grid">
+        <div class="role-card">
+            <div class="role-icon">🎓</div>
+            <div class="role-name">Expert (Daniel)</div>
+            <div class="role-who">→ Asignar a: Daniel</div>
+            <ul class="role-tasks">
+                <li>Definir Big Idea y tópicos de lives</li>
+                <li>Grabar videos de ads y bienvenida</li>
+                <li>Realizar las 3 lives</li>
+                <li>Grabar video de ventas</li>
+                <li>Responder DMs y dudas</li>
+                <li>Aprobar copies y páginas</li>
+            </ul>
+        </div>
+        <div class="role-card">
+            <div class="role-icon">🎯</div>
+            <div class="role-name">Equipo de Tráfico</div>
+            <div class="role-who">→ Asignar a: ____________</div>
+            <ul class="role-tasks">
+                <li>Configurar campañas de captación</li>
+                <li>Instalar pixel en todas las páginas</li>
+                <li>Crear audiencias y remarketing</li>
+                <li>Ads de lembrete, live en vivo</li>
+                <li>Ads de apertura y cierre</li>
+                <li>Remarketing checkout abandonado</li>
+                <li>Monitorear y escalar diariamente</li>
+            </ul>
+        </div>
+        <div class="role-card">
+            <div class="role-icon">✍️</div>
+            <div class="role-name">Copy</div>
+            <div class="role-who">→ Asignar a: ____________</div>
+            <ul class="role-tasks">
+                <li>Copy página de captura</li>
+                <li>Copy página de ventas</li>
+                <li>Copy checkout builder</li>
+                <li>Secuencia de emails completa</li>
+                <li>Mensajes de WhatsApp</li>
+                <li>Copy de anuncios (6+ creativos)</li>
+                <li>Tópicos y guion de lives</li>
+            </ul>
+        </div>
+        <div class="role-card">
+            <div class="role-icon">🎨</div>
+            <div class="role-name">Diseño</div>
+            <div class="role-who">→ Asignar a: ____________</div>
+            <ul class="role-tasks">
+                <li>Landing page de captura</li>
+                <li>Página de ventas</li>
+                <li>Thumbnails de lives</li>
+                <li>Creativos de anuncios (imágenes)</li>
+                <li>Imágenes para emails</li>
+                <li>Arte para WhatsApp</li>
+            </ul>
+        </div>
+        <div class="role-card">
+            <div class="role-icon">📋</div>
+            <div class="role-name">Gestión de Proyecto</div>
+            <div class="role-who">→ Asignar a: ____________</div>
+            <ul class="role-tasks">
+                <li>Coordinar entregas diarias</li>
+                <li>Revisión y QA de todo el embudo</li>
+                <li>Guardar todos los links</li>
+                <li>Daily standup con el equipo</li>
+                <li>Feedback y correcciones</li>
+                <li>Monitorear checklists</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- CHECKLISTS -->
+<div class="section">
+    <div class="section-title"><span class="emoji">☑️</span> Checklists por Área</div>
+    <div class="checklists-tabs">
+        <button class="tab-btn active" onclick="showTab('pages')">📄 Páginas</button>
+        <button class="tab-btn" onclick="showTab('emails')">📧 Emails</button>
+        <button class="tab-btn" onclick="showTab('whatsapp')">💬 WhatsApp</button>
+        <button class="tab-btn" onclick="showTab('ads')">📢 Anuncios</button>
+        <button class="tab-btn" onclick="showTab('videos')">🎬 Grabaciones</button>
+        <button class="tab-btn" onclick="showTab('edits')">✂️ Ediciones</button>
+    </div>
+
+    <div class="checklist-panel active" id="panel-pages">
+        <div class="check-group">
+            <div class="check-group-title">Páginas del Embudo</div>
+            <div class="check-item"><input type="checkbox" id="p1"><label for="p1">Página de Captura / Registro al evento</label></div>
+            <div class="check-item"><input type="checkbox" id="p2"><label for="p2">Página de Gracias (con video de bienvenida)</label></div>
+            <div class="check-item"><input type="checkbox" id="p3"><label for="p3">Página de Ventas (copy + diseño completo)</label></div>
+            <div class="check-item"><input type="checkbox" id="p4"><label for="p4">Checkout Builder (Hotmart) configurado</label></div>
+            <div class="check-item"><input type="checkbox" id="p5"><label for="p5">Página de Compra Aprobada</label></div>
+            <div class="check-item"><input type="checkbox" id="p6"><label for="p6">Página de "Vagas Encerradas"</label></div>
+            <div class="check-item"><input type="checkbox" id="p7"><label for="p7">Página de Boleto Generado (si aplica)</label></div>
+            <div class="check-item"><input type="checkbox" id="p8"><label for="p8">Página de Reapertura (1 semana después, 23 vagas)</label></div>
+            <div class="check-item"><input type="checkbox" id="p9"><label for="p9">Pixel instalado en TODAS las páginas</label></div>
+            <div class="check-item"><input type="checkbox" id="p10"><label for="p10">Test completo del embudo end-to-end</label></div>
+        </div>
+    </div>
+
+    <div class="checklist-panel" id="panel-emails">
+        <div class="check-group">
+            <div class="check-group-title">Pre-Lanzamiento</div>
+            <div class="check-item"><input type="checkbox" id="e1"><label for="e1">Secuencia de bienvenida (al registrarse)</label></div>
+            <div class="check-item"><input type="checkbox" id="e2"><label for="e2">Emails de PPL / contenido de valor</label></div>
+            <div class="check-item"><input type="checkbox" id="e3"><label for="e3">Emails de anticipación (conteo regresivo: 3, 2, 1 día)</label></div>
+        </div>
+        <div class="check-group">
+            <div class="check-group-title">Lives (x3)</div>
+            <div class="check-item"><input type="checkbox" id="e4"><label for="e4">Email Live 01 — por la mañana</label></div>
+            <div class="check-item"><input type="checkbox" id="e5"><label for="e5">Email Live 01 — "estamos en vivo"</label></div>
+            <div class="check-item"><input type="checkbox" id="e6"><label for="e6">Email Live 02 — por la mañana</label></div>
+            <div class="check-item"><input type="checkbox" id="e7"><label for="e7">Email Live 02 — "estamos en vivo"</label></div>
+            <div class="check-item"><input type="checkbox" id="e8"><label for="e8">Email Live 03 — por la mañana</label></div>
+            <div class="check-item"><input type="checkbox" id="e9"><label for="e9">Email Live 03 — "estamos en vivo" + LINK CARRITO</label></div>
+        </div>
+        <div class="check-group">
+            <div class="check-group-title">Carrito Abierto (20-25 Abr)</div>
+            <div class="check-item"><input type="checkbox" id="e10"><label for="e10">Email de apertura del carrito</label></div>
+            <div class="check-item"><input type="checkbox" id="e11"><label for="e11">Email testimonios / prueba social</label></div>
+            <div class="check-item"><input type="checkbox" id="e12"><label for="e12">Email FAQ / rompiendo objeciones</label></div>
+            <div class="check-item"><input type="checkbox" id="e13"><label for="e13">Email bonos exclusivos</label></div>
+            <div class="check-item"><input type="checkbox" id="e14"><label for="e14">Email último día (urgencia)</label></div>
+            <div class="check-item"><input type="checkbox" id="e15"><label for="e15">Email última hora (cierre 23:59)</label></div>
+        </div>
+        <div class="check-group">
+            <div class="check-group-title">Post-Lanzamiento</div>
+            <div class="check-item"><input type="checkbox" id="e16"><label for="e16">Email reapertura (si aplica)</label></div>
+            <div class="check-item"><input type="checkbox" id="e17"><label for="e17">Email downsell (si aplica)</label></div>
+            <div class="check-item"><input type="checkbox" id="e18"><label for="e18">Emails recuperación boleto</label></div>
+            <div class="check-item"><input type="checkbox" id="e19"><label for="e19">Emails recuperación abandono checkout</label></div>
+        </div>
+    </div>
+
+    <div class="checklist-panel" id="panel-whatsapp">
+        <div class="check-group">
+            <div class="check-group-title">Mensajes de WhatsApp</div>
+            <div class="check-item"><input type="checkbox" id="w1"><label for="w1">Video/Texto de bienvenida al grupo</label></div>
+            <div class="check-item"><input type="checkbox" id="w2"><label for="w2">Mensajes de contenido PPL (valor)</label></div>
+            <div class="check-item"><input type="checkbox" id="w3"><label for="w3">Anticipación (conteo regresivo 7 días)</label></div>
+            <div class="check-item"><input type="checkbox" id="w4"><label for="w4">Aviso Live 01 + "estamos en vivo"</label></div>
+            <div class="check-item"><input type="checkbox" id="w5"><label for="w5">Aviso Live 02 + "estamos en vivo"</label></div>
+            <div class="check-item"><input type="checkbox" id="w6"><label for="w6">Aviso Live 03 + link del carrito</label></div>
+            <div class="check-item"><input type="checkbox" id="w7"><label for="w7">Mensajes carrito abierto (1-5 días)</label></div>
+            <div class="check-item"><input type="checkbox" id="w8"><label for="w8">Mensajes de cierre / última hora</label></div>
+            <div class="check-item"><input type="checkbox" id="w9"><label for="w9">Mensajes de reapertura (si aplica)</label></div>
+        </div>
+    </div>
+
+    <div class="checklist-panel" id="panel-ads">
+        <div class="check-group">
+            <div class="check-group-title">Campañas de Anuncios</div>
+            <div class="check-item"><input type="checkbox" id="a1"><label for="a1">Ads captación de leads (mín 6 creativos)</label></div>
+            <div class="check-item"><input type="checkbox" id="a2"><label for="a2">Ads de lembrete (cuándo va la primera live)</label></div>
+            <div class="check-item"><input type="checkbox" id="a3"><label for="a3">Ads de anticipación (conteo regresivo)</label></div>
+            <div class="check-item"><input type="checkbox" id="a4"><label for="a4">Ads de CTA para WhatsApp (rmkt)</label></div>
+            <div class="check-item"><input type="checkbox" id="a5"><label for="a5">Ads "live en vivo" (1 imagen + 1 video)</label></div>
+            <div class="check-item"><input type="checkbox" id="a6"><label for="a6">Ads de apertura (diversos ganchos)</label></div>
+            <div class="check-item"><input type="checkbox" id="a7"><label for="a7">Ads de cierre (escasez máxima)</label></div>
+            <div class="check-item"><input type="checkbox" id="a8"><label for="a8">Ads rmkt checkout abandonado</label></div>
+            <div class="check-item"><input type="checkbox" id="a9"><label for="a9">Ads rmkt página de ventas</label></div>
+            <div class="check-item"><input type="checkbox" id="a10"><label for="a10">Ads de reapertura (si aplica)</label></div>
+        </div>
+    </div>
+
+    <div class="checklist-panel" id="panel-videos">
+        <div class="check-group">
+            <div class="check-group-title">Grabaciones (Expert)</div>
+            <div class="check-item"><input type="checkbox" id="v1"><label for="v1">Video de la página de gracias</label></div>
+            <div class="check-item"><input type="checkbox" id="v2"><label for="v2">Video de bienvenida para los grupos</label></div>
+            <div class="check-item"><input type="checkbox" id="v3"><label for="v3">Videos ads captación de leads</label></div>
+            <div class="check-item"><input type="checkbox" id="v4"><label for="v4">Videos ads de lembrete</label></div>
+            <div class="check-item"><input type="checkbox" id="v5"><label for="v5">Videos ads de anticipación</label></div>
+            <div class="check-item"><input type="checkbox" id="v6"><label for="v6">Videos ads de CTA WhatsApp</label></div>
+            <div class="check-item"><input type="checkbox" id="v7"><label for="v7">Videos ads "live en vivo"</label></div>
+            <div class="check-item"><input type="checkbox" id="v8"><label for="v8">Videos ads de apertura</label></div>
+            <div class="check-item"><input type="checkbox" id="v9"><label for="v9">Videos ads de reapertura</label></div>
+            <div class="check-item"><input type="checkbox" id="v10"><label for="v10">Video de ventas principal</label></div>
+        </div>
+    </div>
+
+    <div class="checklist-panel" id="panel-edits">
+        <div class="check-group">
+            <div class="check-group-title">Ediciones de Video</div>
+            <div class="check-item"><input type="checkbox" id="d1"><label for="d1">Edición video de gracias</label></div>
+            <div class="check-item"><input type="checkbox" id="d2"><label for="d2">Edición video bienvenida grupos</label></div>
+            <div class="check-item"><input type="checkbox" id="d3"><label for="d3">Edición ads captación</label></div>
+            <div class="check-item"><input type="checkbox" id="d4"><label for="d4">Edición ads lembrete</label></div>
+            <div class="check-item"><input type="checkbox" id="d5"><label for="d5">Edición ads anticipación</label></div>
+            <div class="check-item"><input type="checkbox" id="d6"><label for="d6">Edición ads CTA WhatsApp</label></div>
+            <div class="check-item"><input type="checkbox" id="d7"><label for="d7">Edición ads live en vivo</label></div>
+            <div class="check-item"><input type="checkbox" id="d8"><label for="d8">Edición ads apertura</label></div>
+            <div class="check-item"><input type="checkbox" id="d9"><label for="d9">Edición ads reapertura</label></div>
+            <div class="check-item"><input type="checkbox" id="d10"><label for="d10">Edición video de ventas</label></div>
+        </div>
+    </div>
+</div>
+
+<!-- METRICS -->
+<div class="section">
+    <div class="section-title"><span class="emoji">📊</span> Métricas Clave a Monitorear</div>
+    <div class="roles-grid">
+        <div class="role-card" style="text-align:center;border-color:var(--blue)">
+            <div class="role-icon">👥</div>
+            <div class="role-name" style="font-size:2rem;color:var(--blue)">___</div>
+            <div style="color:var(--text2);font-size:0.85rem">Leads Captados</div>
+        </div>
+        <div class="role-card" style="text-align:center;border-color:var(--orange)">
+            <div class="role-icon">🔴</div>
+            <div class="role-name" style="font-size:2rem;color:var(--orange)">___</div>
+            <div style="color:var(--text2);font-size:0.85rem">Asistencia Lives</div>
+        </div>
+        <div class="role-card" style="text-align:center;border-color:var(--green)">
+            <div class="role-icon">💰</div>
+            <div class="role-name" style="font-size:2rem;color:var(--green)">___</div>
+            <div style="color:var(--text2);font-size:0.85rem">Ventas Totales</div>
+        </div>
+        <div class="role-card" style="text-align:center;border-color:var(--pink)">
+            <div class="role-icon">📈</div>
+            <div class="role-name" style="font-size:2rem;color:var(--pink)">___%</div>
+            <div style="color:var(--text2);font-size:0.85rem">Tasa de Conversión</div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<script>
+// Tab switching
+function showTab(tab) {
+    document.querySelectorAll('.checklist-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + tab).classList.add('active');
+    event.target.classList.add('active');
+}
+
+// Checkbox persistence + progress
+function updateProgress() {
+    const all = document.querySelectorAll('.check-item input[type="checkbox"]');
+    const checked = document.querySelectorAll('.check-item input[type="checkbox"]:checked');
+    const pct = all.length ? Math.round((checked.length / all.length) * 100) : 0;
+    document.getElementById('globalBar').style.width = pct + '%';
+    document.getElementById('globalPct').textContent = pct + '%';
+    // Update done styling
+    all.forEach(cb => {
+        cb.closest('.check-item').classList.toggle('done', cb.checked);
+    });
+    // Save
+    const state = {};
+    all.forEach(cb => { state[cb.id] = cb.checked; });
+    try { localStorage.setItem('ssems-checklist', JSON.stringify(state)); } catch(e) {}
+}
+
+// Load saved state
+try {
+    const saved = JSON.parse(localStorage.getItem('ssems-checklist') || '{}');
+    Object.entries(saved).forEach(([id, checked]) => {
+        const el = document.getElementById(id);
+        if (el) el.checked = checked;
+    });
+} catch(e) {}
+
+// Listen
+document.querySelectorAll('.check-item input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', updateProgress);
+});
+updateProgress();
+</script>
+</body>
+</html>
